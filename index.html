@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1B231E">
+<meta name="description" content="Erays Kochprobe — 45 Proteingerichte, Wochenplaner mit Einkaufsliste, Zielrechner und Kochmodus.">
+<meta property="og:title" content="Erays Kochprobe">
+<meta property="og:description" content="45 Proteingerichte, Wochenplaner mit Einkaufsliste und Kochmodus.">
+<meta property="og:image" content="assets/icon-512.png">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Erays Kochprobe — 37 Proteingerichte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#1B231E;--paper-2:#212B25;--line:rgba(220,227,218,.16);--line-2:rgba(220,227,218,.10);
+  --ink:#E4DCC8;--ink-2:#C3CCC1;--ink-3:#9AA79C;
+  --panel:#243029;--panel-2:#2E3C33;
+  --acc:#C57B4E;--tint:#212B25;
+  --herb:#8FB067;--lemon:#F0B429;
+  --serif:"Source Serif 4",Georgia,serif;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+body{margin:0;background:var(--paper);color:var(--ink-2);font-family:var(--serif);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:2px solid var(--lemon);outline-offset:3px}
+button{font:inherit}
+h1,h2,h3,h4{font-family:var(--display);letter-spacing:-.025em;color:var(--ink)}
+
+header.hero{padding:0 0 46px;border-bottom:1px solid var(--line)}
+.herofilm{position:relative;height:min(62vh,520px);overflow:hidden;background:var(--panel)}
+.herofilm img{width:100%;height:100%;object-fit:cover;display:block;opacity:.62}
+.herofilm::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,35,30,.25) 0%,rgba(27,35,30,.72) 58%,#1B231E 100%)}
+.herotext{position:relative;margin-top:-104px;z-index:2}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--lemon);margin:0 0 16px}
+h1{font-weight:800;font-size:clamp(44px,10vw,104px);line-height:.9;margin:0}
+h1 em{font-style:normal;display:block;color:var(--herb)}
+.sub{font-size:clamp(17px,2.3vw,21px);max-width:54ch;margin:22px 0 0}
+.sub b{color:var(--lemon);font-weight:600}
+.ledger{display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));border-top:1px solid var(--line);margin-top:38px}
+.ledger div{padding:18px 20px 16px;border-right:1px solid var(--line)}
+.ledger div:last-child{border-right:none}
+.ledger dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin:0 0 7px}
+.ledger dd{margin:0;font-family:var(--display);font-size:27px;font-weight:600;letter-spacing:-.03em;color:var(--ink)}
+.ledger dd.ok{color:var(--herb)}
+section{scroll-margin-top:120px}
+.section-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);margin:0 0 26px}
+
+.plan{padding:56px 0;border-bottom:1px solid var(--line);background:var(--paper-2)}
+.plan-grid{display:grid;grid-template-columns:1fr;gap:32px}
+@media(min-width:800px){.plan-grid{grid-template-columns:1fr 1.05fr;gap:56px}}
+.plan h2{font-size:clamp(26px,4vw,38px);font-weight:800;margin:0 0 14px}
+.plan p{margin:0 0 14px;font-size:16px}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:10px;margin:0 0 20px}
+.calc span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin-bottom:5px}
+.calc input,.calc select{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--ink);font-family:var(--display);font-size:16px;font-weight:600;padding:10px 11px;border-radius:2px;-webkit-appearance:none;appearance:none}
+.calc input:focus,.calc select:focus{border-color:var(--lemon);outline:none}
+.calc-note{font-size:14.5px;color:var(--ink-3);margin:0 0 6px}
+.targets{border:1px solid var(--line);background:var(--panel);border-radius:2px;overflow:hidden}
+.targets div{padding:15px 18px;display:flex;justify-content:space-between;align-items:baseline;gap:14px;border-bottom:1px solid var(--line-2)}
+.targets div:last-child{border-bottom:none}
+.targets dt{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin:0}
+.targets dd{margin:0;font-family:var(--display);font-size:20px;font-weight:600;color:var(--herb);white-space:nowrap}
+.stack{list-style:none;margin:18px 0 0;padding:0}
+.stack li{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line-2);font-size:15.5px}
+.stack li span:last-child{font-family:var(--mono);font-size:12px;color:var(--lemon);white-space:nowrap;padding-top:3px}
+.reset-t{background:none;border:none;color:var(--ink-3);font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;padding:6px 0;text-decoration:underline}
+.warn{border-left:3px solid var(--acc);padding-left:14px;font-size:14.5px;color:var(--ink);margin:16px 0 0}
+
+.laws{padding:56px 0;border-bottom:1px solid var(--line)}
+.laws-head{display:grid;grid-template-columns:1fr;gap:26px;align-items:end;margin-bottom:34px}
+@media(min-width:820px){.laws-head{grid-template-columns:1.1fr .9fr;gap:46px}}
+.lawfilm{border-radius:2px;overflow:hidden;background:var(--panel);aspect-ratio:16/9;border:1px solid var(--line)}
+.lawfilm img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85}
+.law-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
+.law{border-top:2px solid var(--herb);padding-top:14px}
+.law h3{font-size:17px;font-weight:600;margin:0 0 6px}
+.law p{margin:0;font-size:15.5px}
+
+.supp{padding:56px 0;border-bottom:1px solid var(--line);background:var(--paper-2)}
+.supp h2{font-size:clamp(26px,4.5vw,40px);font-weight:800;margin:0 0 10px}
+.supp .lead{margin:0 0 32px;max-width:60ch;color:var(--ink-3);font-size:15.5px}
+.tier{margin-bottom:36px}
+.tier>h3{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;margin:0 0 5px;font-weight:600}
+.tier.good>h3{color:var(--herb)}.tier.maybe>h3{color:var(--lemon)}.tier.no>h3{color:var(--ink-3)}
+.tier>p{margin:0 0 18px;font-size:15px;color:var(--ink-3);max-width:58ch}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px}
+.scard{background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:20px}
+.tier.good .scard{border-top:3px solid var(--herb)}
+.tier.maybe .scard{border-top:3px solid var(--lemon)}
+.tier.no .scard{border-top:3px solid var(--line);background:transparent}
+.scard h4{font-size:17.5px;font-weight:600;margin:0 0 3px}
+.tier.no .scard h4{color:var(--ink-3)}
+.scard .dose{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);letter-spacing:.04em;margin:0 0 10px}
+.scard p{margin:0;font-size:15px;line-height:1.5}
+.ptable{border:1px solid var(--line);background:var(--panel);border-radius:2px;margin-top:8px}
+.prow{padding:14px 18px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;border-bottom:1px solid var(--line-2)}
+.prow:last-child{border-bottom:none}
+.prow b{font-family:var(--display);font-size:16px;font-weight:600;color:var(--ink);flex:0 0 185px}
+.prow span{font-family:var(--mono);font-size:10.5px;color:var(--herb);flex:0 0 auto}
+.prow em{font-style:normal;font-size:14.5px;color:var(--ink-3);flex:1 1 220px}
+.supp .note{margin-top:28px;border-left:3px solid var(--acc);padding-left:16px;font-size:15px;max-width:64ch}
+
+nav.weeks{position:sticky;top:0;z-index:30;background:rgba(27,35,30,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.navrow{display:flex;gap:6px;overflow-x:auto;padding:11px 0;scrollbar-width:none}
+.navrow::-webkit-scrollbar{display:none}
+.navrow button{flex:0 0 auto;background:none;border:1px solid var(--line);color:var(--ink-3);font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:8px 14px;cursor:pointer;border-radius:999px;transition:.15s}
+.navrow button:hover{color:var(--ink);border-color:var(--ink-3)}
+.navrow button[aria-current="true"]{background:var(--lemon);color:#1B231E;border-color:var(--lemon);font-weight:600}
+.navrow.filters{border-top:1px solid var(--line-2);padding:9px 0}
+.navrow.filters button[aria-pressed="true"]{background:var(--herb);color:#1B231E;border-color:var(--herb);font-weight:600}
+.filterlabel{flex:0 0 auto;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);align-self:center;padding-right:4px}
+
+.week{padding:58px 0 52px;border-bottom:1px solid var(--line);--acc:#C57B4E;--tint:#212B25}
+.week.tinted{background:var(--tint)}
+.week.hidden{display:none}
+.week-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 28px;margin-bottom:26px}
+.week-num{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--acc);text-transform:uppercase;width:100%;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.week-num::after{content:"";flex:1;height:1px;background:currentColor;opacity:.35}
+.week-head h2{font-size:clamp(30px,5.5vw,50px);font-weight:800;margin:0}
+.week-head p{margin:0;max-width:46ch;font-size:15.5px;color:var(--ink-3)}
+.week-stats{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);letter-spacing:.05em;width:100%;margin-top:4px}
+.week-stats b{color:var(--acc);font-weight:600}
+
+.rail{position:relative}
+.cards{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cards::-webkit-scrollbar{display:none}
+.cardwrap{position:relative;flex:0 0 84%;scroll-snap-align:start}
+@media(min-width:620px){.cardwrap{flex-basis:46%}}
+@media(min-width:980px){.cardwrap{flex-basis:31%}}
+@media(min-width:1300px){.cardwrap{flex-basis:23.5%}}
+.cardwrap.hidden{display:none}
+.railnav{display:flex;gap:8px;align-items:center;margin-top:4px}
+.railnav button{width:38px;height:38px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;font-size:16px;line-height:1;border-radius:999px;transition:.15s}
+.railnav button:hover:not(:disabled){background:var(--acc);border-color:var(--acc);color:#1B231E}
+.railnav button:disabled{opacity:.25;cursor:default}
+.railcount{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);letter-spacing:.1em;margin-left:6px}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:2px;overflow:hidden;display:flex;flex-direction:column;text-align:left;color:inherit;cursor:pointer;padding:0;height:100%;transition:box-shadow .2s,transform .2s,border-color .2s}
+.card:hover{border-color:var(--acc);transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.3)}
+.card .shot{position:relative;aspect-ratio:4/3;background:var(--panel-2);overflow:hidden}
+.card .shot img{width:100%;height:100%;object-fit:cover;display:block}
+.day{position:absolute;left:10px;top:10px;background:rgba(27,35,30,.9);color:var(--acc);font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;padding:6px 9px;text-transform:uppercase;border-radius:2px;font-weight:600}
+.cost{position:absolute;right:10px;top:10px;background:rgba(27,35,30,.9);color:var(--ink);font-family:var(--mono);font-size:10px;padding:6px 9px;border-radius:2px}
+.varbadge{position:absolute;left:10px;bottom:10px;background:var(--acc);color:#1B231E;font-family:var(--mono);font-size:9px;letter-spacing:.1em;padding:5px 8px;text-transform:uppercase;font-weight:600;border-radius:2px}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:9px;flex:1}
+.card h3{font-size:18.5px;font-weight:600;line-height:1.2;margin:0}
+.card .note{margin:0;font-size:14.5px;color:var(--ink-3);line-height:1.45;flex:1}
+.macro{margin-top:auto}
+.bar{display:flex;height:4px;background:var(--panel-2);overflow:hidden;border-radius:2px}
+.bar span{display:block;height:100%}
+.bar .p{background:var(--acc)}.bar .k{background:var(--lemon)}.bar .f{background:var(--ink-3)}
+.macro-nums{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:var(--ink-3);margin-top:8px}
+.macro-nums b{color:var(--acc);font-weight:600}
+.addbtn{position:absolute;right:10px;bottom:10px;z-index:2;width:36px;height:36px;border:none;background:rgba(27,35,30,.92);color:var(--acc);font-size:19px;line-height:1;cursor:pointer;display:grid;place-items:center;border-radius:999px}
+.addbtn:hover{background:var(--acc);color:#1B231E}
+.addbtn.done{background:var(--herb);color:#1B231E}
+
+.rest{margin-top:28px;border-left:3px solid var(--acc);padding:2px 0 2px 16px;font-size:15px;color:var(--ink-3)}
+.rest b{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);display:block;margin-bottom:5px;font-weight:600}
+.empty{font-family:var(--mono);font-size:12px;color:var(--ink-3);padding:8px 0}
+
+.shop{margin-top:26px;border:1px solid var(--line);background:var(--panel);border-radius:2px}
+.shop>summary{list-style:none;cursor:pointer;padding:17px 20px;display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.shop>summary::-webkit-details-marker{display:none}
+.shop>summary .cnt{color:var(--ink-3);letter-spacing:.05em;margin-left:auto;padding-right:12px}
+.shop>summary::after{content:"+";font-family:var(--display);font-size:20px;color:var(--acc);line-height:1}
+.shop[open]>summary{border-bottom:1px solid var(--line-2)}
+.shop[open]>summary::after{content:"–"}
+.shop-body{padding:24px 20px 26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:28px}
+.shop-cat h4{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin:0 0 10px;font-weight:600}
+.shop-cat ul{list-style:none;margin:0;padding:0}
+.shop-cat li{padding:6px 0;font-size:15px;display:flex;gap:11px;align-items:flex-start;cursor:pointer;line-height:1.4}
+.shop-cat li .box{flex:0 0 16px;height:16px;border:1px solid var(--ink-3);margin-top:4px;display:grid;place-items:center;font-size:11px;color:#1B231E;line-height:1;border-radius:2px}
+.shop-cat li.done{color:var(--ink-3);text-decoration:line-through}
+.shop-cat li.done .box{background:var(--herb);border-color:var(--herb)}
+.shop-cat li.done .box::after{content:"✓"}
+
+.prepplan{margin-top:30px;border:1px solid var(--line);background:var(--panel);border-radius:2px;padding:26px 24px 28px}
+.prepplan h3{font-size:20px;font-weight:600;margin:0 0 4px}
+.prepplan>p{margin:0 0 22px;color:var(--ink-3);font-size:15px;max-width:60ch}
+.timeline{margin:0;padding:0;list-style:none;border-left:1px solid var(--line);margin-left:8px}
+.timeline li{position:relative;padding:0 0 20px 26px;font-size:15.5px}
+.timeline li::before{content:"";position:absolute;left:-4px;top:9px;width:7px;height:7px;background:var(--acc);border-radius:50%}
+.timeline li b{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--lemon);display:block;margin-bottom:3px;font-weight:600}
+
+.planner{padding:56px 0;border-bottom:1px solid var(--line)}
+.planner h2{font-size:clamp(28px,5vw,44px);font-weight:800;margin:0 0 8px}
+.planner .lead{margin:0 0 26px;max-width:60ch;color:var(--ink-3);font-size:15.5px}
+.sugg{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.sugg select{background:var(--panel);border:1px solid var(--line);color:var(--ink);font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:12px 14px;-webkit-appearance:none;appearance:none;border-radius:2px}
+.pl-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.pl-actions button{border:1px solid var(--line);background:none;color:var(--ink);font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:12px 16px;cursor:pointer;font-weight:600;border-radius:2px}
+.pl-actions button.go{background:var(--lemon);color:#1B231E;border-color:var(--lemon)}
+.pl-actions button:disabled{opacity:.35;cursor:default}
+.days{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:760px){.days{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1080px){.days{grid-template-columns:repeat(7,1fr);gap:8px}}
+.day-col{background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:13px 12px 14px;min-width:0}
+.day-col>h3{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 4px;font-weight:600}
+.day-tot{font-family:var(--mono);font-size:9.5px;color:var(--ink-3);margin-bottom:10px;letter-spacing:.04em}
+.day-tot b{color:var(--ink);font-weight:600}
+.day-tot.hit b{color:var(--herb)}
+.slot{width:100%;text-align:left;background:var(--paper);border:1px dashed var(--line);color:var(--ink-3);padding:9px 10px;margin-bottom:7px;cursor:pointer;font-family:var(--serif);font-size:13.5px;line-height:1.3;min-height:46px;display:block;transition:.15s;border-radius:2px}
+.slot:hover{border-color:var(--ink-3);color:var(--ink-2)}
+.slot .sl{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin-bottom:3px}
+.slot.filled{border-style:solid;border-color:var(--line);color:var(--ink);background:var(--panel-2)}
+.slot.filled .sl{color:var(--herb)}
+.slot.active{border-color:var(--lemon);border-style:solid;background:rgba(240,180,41,.1);color:var(--ink)}
+.slot .rm{float:right;color:var(--ink-3);font-size:15px;line-height:1;padding-left:6px}
+.slot .pq{display:block;font-family:var(--mono);font-size:9px;color:var(--ink-3);margin-top:4px;cursor:pointer}
+.slot .pq:hover{color:var(--lemon)}
+.pickbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--lemon);color:#1B231E;padding:15px 22px;display:none;align-items:center;gap:14px;font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;font-weight:600}
+.pickbar.on{display:flex}
+.pickbar button{margin-left:auto;background:#1B231E;color:var(--ink);border:none;padding:9px 14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;border-radius:2px}
+#plList{margin-top:28px;border:1px solid var(--herb);background:var(--panel);border-radius:2px;display:none}
+#plList.on{display:block}
+#plList .hd{background:var(--panel-2);padding:18px 20px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;border-bottom:1px solid var(--line)}
+#plList .hd h3{font-size:19px;font-weight:600;margin:0}
+#plList .hd .sum{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);letter-spacing:.05em;margin-left:auto}
+#plList .hd .sum b{color:var(--lemon);font-weight:600}
+.pl-empty{padding:26px 20px;color:var(--ink-3);font-size:15px}
+
+dialog{border:none;padding:0;max-width:820px;width:calc(100% - 24px);background:#E4DCC8;color:#22291F;border-radius:3px}
+dialog::backdrop{background:rgba(12,17,14,.85)}
+.d-shot{aspect-ratio:16/9;overflow:hidden;background:#2E3C33}
+.d-shot img{width:100%;height:100%;object-fit:cover;display:block}
+.d-body{padding:26px 30px 34px}
+.d-kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#8A5330;margin:0 0 10px}
+.d-body h3{font-size:clamp(26px,5vw,38px);font-weight:800;line-height:1.02;margin:0 0 16px;color:#22291F}
+.vartabs{display:flex;gap:8px;margin:0 0 20px;flex-wrap:wrap}
+.vartabs button{flex:1 1 150px;background:rgba(34,41,31,.06);border:1px solid rgba(34,41,31,.2);color:#4A5344;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:11px 12px;cursor:pointer;font-weight:600;border-radius:2px}
+.vartabs button[aria-pressed="true"]{background:#22291F;color:var(--lemon);border-color:#22291F}
+.lowp{margin-top:14px;border-left:3px solid #A9673C;padding-left:13px;font-size:14.5px;color:#4A5344}
+.d-meta{display:flex;flex-wrap:wrap;border-top:1px solid rgba(34,41,31,.2);border-bottom:1px solid rgba(34,41,31,.2);margin:0 0 22px}
+.d-meta div{flex:1 1 80px;padding:14px 0}
+.d-meta dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#6B7462;margin:0 0 3px}
+.d-meta dd{margin:0;font-family:var(--display);font-size:20px;font-weight:600;color:#22291F}
+.portions{display:flex;align-items:center;gap:10px;margin:0 0 22px;flex-wrap:wrap}
+.portions .lab{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#6B7462}
+.stepper{display:flex;align-items:center;border:1px solid rgba(34,41,31,.3);border-radius:2px}
+.stepper button{background:none;border:none;width:36px;height:36px;font-size:19px;cursor:pointer;color:#22291F;line-height:1}
+.stepper button:disabled{opacity:.3;cursor:default}
+.stepper span{font-family:var(--mono);font-size:12.5px;min-width:84px;text-align:center;font-weight:600}
+.cookbtn{background:#22291F;color:var(--lemon);border:none;padding:11px 17px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;font-weight:600;border-radius:2px}
+.cols{display:grid;grid-template-columns:1fr;gap:28px}
+@media(min-width:660px){.cols{grid-template-columns:.88fr 1.12fr;gap:36px}}
+.cols h4{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:#6B7462;margin:0 0 12px;font-weight:600}
+.ing{list-style:none;margin:0;padding:0}
+.ing li{padding:8px 0;border-bottom:1px solid rgba(34,41,31,.13);font-size:15.5px;display:flex;gap:12px;color:#22291F}
+.ing li b{font-family:var(--mono);font-size:12px;color:#8A5330;flex:0 0 84px;padding-top:3px;font-weight:600}
+.steps{margin:0;padding:0;counter-reset:s;list-style:none}
+.steps li{counter-increment:s;padding:0 0 16px 36px;position:relative;font-size:16px;line-height:1.5;color:#2E3627}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;font-family:var(--mono);font-size:11px;color:#1B231E;background:var(--lemon);width:22px;height:22px;display:grid;place-items:center;font-weight:600;border-radius:999px}
+.tip{margin-top:24px;background:#22291F;color:#E4DCC8;padding:16px 18px;font-size:15.5px;line-height:1.5;border-radius:2px}
+.tip strong{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--lemon);display:block;margin-bottom:6px;font-weight:600}
+.keeps{margin-top:15px;font-family:var(--mono);font-size:11px;color:#5D6656;border-left:2px solid #6E8A52;padding-left:12px;line-height:1.6}
+.close{position:sticky;top:0;float:right;margin:12px 14px 0 0;background:#1B231E;color:#E4DCC8;border:none;width:38px;height:38px;font-size:19px;cursor:pointer;line-height:1;z-index:3;border-radius:999px}
+
+#cook{position:fixed;inset:0;z-index:60;background:var(--paper);display:none;flex-direction:column}
+#cook.on{display:flex}
+.cook-top{display:flex;align-items:center;gap:14px;padding:15px 22px;border-bottom:1px solid var(--line)}
+.cook-top h4{font-size:16px;font-weight:600;margin:0;flex:1;line-height:1.2}
+.cook-top .x{background:none;border:1px solid var(--line);color:var(--ink);width:38px;height:38px;font-size:18px;cursor:pointer;flex:0 0 auto;border-radius:999px}
+.awake{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);border:1px solid var(--line);background:none;padding:9px 12px;cursor:pointer;border-radius:2px}
+.awake[aria-pressed="true"]{color:#1B231E;background:var(--herb);border-color:var(--herb);font-weight:600}
+.cook-main{flex:1;overflow-y:auto;padding:32px 24px;display:flex;flex-direction:column;justify-content:center;max-width:840px;margin:0 auto;width:100%}
+.cook-count{font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;color:var(--lemon);margin-bottom:20px}
+.cook-text{font-size:clamp(23px,4.6vw,36px);line-height:1.32;margin:0;color:var(--ink)}
+.cook-ing{margin-top:30px;font-size:15px;color:var(--ink-3);border-top:1px solid var(--line);padding-top:18px}
+.cook-ing b{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);display:block;margin-bottom:8px;font-weight:600}
+.cook-nav{display:flex;gap:10px;padding:16px 22px;border-top:1px solid var(--line)}
+.cook-nav button{flex:1;background:var(--panel);border:1px solid var(--line);color:var(--ink);padding:19px;font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;font-weight:600;border-radius:2px}
+.cook-nav button:disabled{color:var(--ink-3);cursor:default}
+.cook-nav button.primary{background:var(--lemon);color:#1B231E;border-color:var(--lemon)}
+.progress{height:3px;background:var(--panel-2)}
+.progress span{display:block;height:100%;background:var(--herb);transition:width .25s}
+
+footer{padding:48px 0 72px;color:var(--ink-3);font-size:14.5px;background:var(--paper-2);border-top:1px solid var(--line)}
+footer p{max-width:64ch;margin:0 0 11px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="herofilm"><img id="heroVid" alt="" fetchpriority="high"></div>
+  <div class="wrap herotext">
+    <p class="eyebrow">Schmeckt · Sättigt · Reicht</p>
+    <h1>Erays<br><em>Kochprobe</em></h1>
+    <p class="sub">Fünfundvierzig Gerichte für den ganzen Tag: Frühstück, Hauptgerichte, Snacks und Shakes. Alle mit <b>viel Protein pro Kalorie</b>, alle so gebaut, dass du danach wirklich satt bist — und keins schmeckt nach Verzicht.</p>
+    <dl class="ledger">
+      <div><dt>Gerichte</dt><dd>45</dd></div>
+      <div><dt>Ø Protein</dt><dd id="lgP">–</dd></div>
+      <div><dt>Ø Energie</dt><dd id="lgK">–</dd></div>
+      <div><dt>Ø Kosten</dt><dd id="lgC">–</dd></div>
+      <div><dt>Schweinefleisch</dt><dd class="ok">0×</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="plan" id="ziel">
+  <div class="wrap plan-grid">
+    <div>
+      <h2>Tagesziel</h2>
+      <p class="calc-note">Trag deine Werte ein — Protein- und Kalorienziel rechnen sich daraus. Die Zahlen sind Richtwerte aus Standardformeln, kein Messwert.</p>
+      <div class="calc">
+        <label><span>Gewicht</span><input type="number" id="cW" min="35" max="250" step="1"></label>
+        <label><span>Größe cm</span><input type="number" id="cH" min="130" max="230" step="1"></label>
+        <label><span>Alter</span><input type="number" id="cA" min="14" max="99" step="1"></label>
+        <label><span>Geschlecht</span><select id="cS"><option value="m">männlich</option><option value="w">weiblich</option></select></label>
+        <label><span>Aktivität</span><select id="cAct">
+          <option value="1.2">wenig Bewegung</option>
+          <option value="1.375">leicht aktiv</option>
+          <option value="1.55">moderat aktiv</option>
+          <option value="1.725">sehr aktiv</option>
+          <option value="1.9">Leistungssport</option></select></label>
+        <label><span>Ziel</span><select id="cG">
+          <option value="-500">abnehmen</option>
+          <option value="0">Gewicht halten</option>
+          <option value="300">aufbauen</option></select></label>
+      </div>
+      <p id="calcExplain" class="calc-note"></p>
+      <button class="reset-t" id="resetT">Auf Standardwerte zurücksetzen</button>
+    </div>
+    <div>
+      <dl class="targets">
+        <div><dt>Protein pro Tag</dt><dd id="tP">–</dd></div>
+        <div><dt>Energie pro Tag</dt><dd id="tK">–</dd></div>
+        <div><dt>Pro Mahlzeit</dt><dd id="tM">–</dd></div>
+        <div><dt>Erwartetes Tempo</dt><dd id="tR">–</dd></div>
+      </dl>
+      <ul class="stack" id="tStack"></ul>
+      <p class="warn" id="tWarn" style="display:none"></p>
+    </div>
+  </div>
+</section>
+
+
+<section class="planner" id="planner">
+  <div class="wrap">
+    <h2>Mein Wochenplan</h2>
+    <p class="lead">„Woche vorschlagen" füllt alle Plätze so, dass jeder Tag im Proteinkorridor landet. Danach tauschst du aus, was dir nicht passt: Tippe auf einen leeren Platz und dann auf ein Gericht — oder nimm das Plus direkt auf der Rezeptkarte, dann landet es automatisch im passenden Slot. Ein Tipp auf die Portionszeile schaltet zwischen ein, zwei und drei Portionen um. Wenn der Plan steht, rechnet die Einkaufsliste alle Zutaten zusammen.</p>
+    <div class="sugg">
+      <button class="go" id="autoFill" style="border:1px solid var(--herb);background:var(--herb);color:#1B231E;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:12px 16px;cursor:pointer;font-weight:600;border-radius:2px">Woche vorschlagen</button>
+      <select id="suggMode">
+        <option value="alle">alles erlaubt</option>
+        <option value="veg">vegetarisch bevorzugen</option>
+        <option value="schnell">nur schnelle Gerichte</option>
+        <option value="guenstig">möglichst günstig</option>
+        <option value="cut">Cut · Ziel 1.900 kcal</option>
+      </select>
+    </div>
+    <div class="pl-actions">
+      <button class="go" id="mkList">Einkaufsliste erstellen</button>
+      <button id="clearPlan">Plan leeren</button>
+    </div>
+    <div class="days" id="days"></div>
+    <div id="plList"></div>
+  </div>
+</section>
+
+<section class="laws">
+  <div class="wrap">
+    <div class="laws-head">
+      <div>
+        <p class="section-label">Fünf Küchengesetze</p>
+        <h2 style="font-size:clamp(26px,4.5vw,40px);font-weight:800;margin:0 0 12px">Warum mageres Essen trotzdem schmeckt</h2>
+        <p style="margin:0;max-width:48ch;color:var(--ink-3)">Diese fünf Regeln stecken in jedem Rezept hier. Wer sie kennt, kann auch ohne Rezept kochen — und genau darum geht es am Ende.</p>
+      </div>
+      <div class="lawfilm"><img id="lawVid" alt=""></div>
+    </div>
+    <div class="law-grid">
+      <div class="law"><h3>Fett wird gelöffelt</h3><p>Ein Esslöffel Öl sind 90 kcal. Das ist die einzige Stelle, an der du wirklich sparst — nicht bei den Kohlenhydraten.</p></div>
+      <div class="law"><h3>Kruste statt Sahne</h3><p>Fleisch trocken tupfen, Pfanne wirklich heiß, nicht wenden bis die Röstung steht. Maillard ersetzt Fett als Geschmacksträger.</p></div>
+      <div class="law"><h3>Umami-Baukasten</h3><p>Miso, Fischsauce, Tomatenmark (mitrösten!), Sojasauce, geräuchertes Paprikapulver. Viel Tiefe, kaum Kalorien.</p></div>
+      <div class="law"><h3>Skyr kocht nie</h3><p>Magerquark und Skyr ersetzen Sahne — aber immer vom Herd nehmen und mit etwas Kochwasser glattrühren, sonst flockt es.</p></div>
+      <div class="law"><h3>Säure zum Schluss</h3><p>Zitrone, Reisessig, eingelegte Zwiebeln. Der Schritt, der mageres Essen von „gesund“ zu „fertig“ macht.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="supp" id="supplements">
+  <div class="wrap">
+    <h2>Pulver und Supplements</h2>
+    <p class="lead">Sortiert danach, wie gut die Wirkung belegt ist — nicht danach, wie gut sie beworben wird. Das meiste, was im Regal steht, gehört in die dritte Gruppe.</p>
+
+    <div class="tier good">
+      <h3>Belegt und sinnvoll</h3>
+      <p>Vier Dinge, bei denen die Studienlage eindeutig ist.</p>
+      <div class="sgrid">
+        <div class="scard"><h4>Proteinpulver</h4><p class="dose">25–40 g, wenn eine Mahlzeit sonst zu wenig liefert</p><p>Kein Wundermittel, sondern bequemes Protein. Es kann nichts, was Skyr oder Hähnchen nicht auch können — es ist nur schneller, haltbar und im Defizit kalorienärmer als die meisten Alternativen.</p></div>
+        <div class="scard"><h4>Kreatin-Monohydrat</h4><p class="dose">3–5 g täglich, jeden Tag, keine Ladephase nötig</p><p>Das am besten untersuchte Supplement überhaupt. Bringt ein bis zwei Wiederholungen mehr und etwas mehr Muskelmasse über die Monate. Im reinen Ausdauersport eher neutral. Ein bis zwei Kilo Wasser im Muskel sind normal und kein Fett.</p></div>
+        <div class="scard"><h4>Koffein</h4><p class="dose">etwa 3 mg pro Kilogramm, 45–60 Minuten vorher</p><p>Wirkt zuverlässig auf Ausdauer und wahrgenommene Anstrengung. Fang niedrig an und arbeite dich hoch, statt gleich die Höchstmenge zu nehmen. Nach 14 Uhr kostet es dich Schlaf — und Schlaf ist im Defizit wichtiger als der Kick.</p></div>
+        <div class="scard"><h4>Elektrolyte</h4><p class="dose">bei Einheiten über 90 Minuten oder starkem Schwitzen</p><p>Vor allem Natrium. Bei langen Rad- und Laufeinheiten im Sommer ist das kein Nice-to-have — reines Wasser in großen Mengen ohne Salz macht die Sache schlechter, nicht besser.</p></div>
+      </div>
+    </div>
+
+    <div class="tier maybe">
+      <h3>Kommt darauf an</h3>
+      <p>Sinnvoll, wenn dir konkret etwas fehlt — sonst nicht. Zwei davon gehören vorher in einen Bluttest.</p>
+      <div class="sgrid">
+        <div class="scard"><h4>Vitamin D</h4><p class="dose">im Winter verbreitet niedrig, Wert vorher messen lassen</p><p>In Deutschland reicht die Sonne von Oktober bis März nicht aus, um den Bedarf über die Haut zu decken. Der Blutwert kostet wenig und sagt dir, ob es überhaupt ein Thema ist.</p></div>
+        <div class="scard"><h4>Omega-3</h4><p class="dose">wenn du seltener als zweimal die Woche Fisch isst</p><p>Du hast Lachs, Kabeljau und Thunfisch im Plan. Wenn du die wirklich kochst, brauchst du kaum Kapseln. Wenn nicht, ist es eine der sinnvolleren Ergänzungen.</p></div>
+        <div class="scard"><h4>Magnesium</h4><p class="dose">200–300 mg, wenn Krämpfe ein Thema sind</p><p>Der Zusammenhang mit Wadenkrämpfen ist schwächer belegt, als alle glauben — meist stecken Flüssigkeit, Natrium oder schlicht Ermüdung dahinter. Schaden tut es in normaler Dosis nicht.</p></div>
+        <div class="scard"><h4>Eisen</h4><p class="dose">ausschließlich nach Bluttest</p><p>Ausdauersportler liegen häufiger niedrig, gerade bei viel Laufen. Aber Eisen ohne nachgewiesenen Mangel ist keine harmlose Vorsichtsmaßnahme — zu viel davon belastet die Leber. Nie blind einnehmen.</p></div>
+      </div>
+    </div>
+
+    <div class="tier no">
+      <h3>Kannst du dir sparen</h3>
+      <p>Nicht weil es schadet, sondern weil es neben ausreichend Protein und Kalorien nichts zusätzlich bewirkt.</p>
+      <div class="sgrid">
+        <div class="scard"><h4>BCAA und EAA</h4><p class="dose">überflüssig bei ausreichend Protein</p><p>Sind bereits in jedem Proteinpulver und in jedem Stück Fleisch enthalten. Wer 150 g Protein am Tag isst, kauft hier teures Wasser mit Geschmack.</p></div>
+        <div class="scard"><h4>L-Carnitin und Fatburner</h4><p class="dose">kein belegter Effekt auf Körperfett</p><p>Die Fettverbrennung folgt dem Kaloriendefizit, nicht dem Pulver. Was in diesen Produkten tatsächlich wirkt, ist fast immer das enthaltene Koffein — das bekommst du billiger.</p></div>
+        <div class="scard"><h4>Glutamin</h4><p class="dose">ohne Wirkung bei Gesunden</p><p>Sinnvoll in bestimmten klinischen Situationen, aber nicht für Training und Regeneration bei jemandem, der normal isst.</p></div>
+        <div class="scard"><h4>Testo-Booster und Detox</h4><p class="dose">keine belastbare Grundlage</p><p>Tribulus, Maca und ähnliche Mittel zeigen in kontrollierten Studien keinen relevanten Effekt. „Entgiftung“ übernehmen Leber und Nieren, kostenlos.</p></div>
+      </div>
+    </div>
+
+    <p class="section-label" style="margin-top:34px">Welches Proteinpulver — die Unterschiede</p>
+    <div class="ptable">
+      <div class="prow"><b>Whey-Konzentrat</b><span>ca. 75–80 g Protein / 100 g</span><em>Der Standard. Günstig, schnell verdaut, etwas mehr Laktose und Kohlenhydrate. Für die meisten die richtige Wahl.</em></div>
+      <div class="prow"><b>Whey-Isolat</b><span>ca. 85–90 g / 100 g</span><em>Stärker gefiltert, kaum Laktose, weniger Fett und Zucker. Lohnt sich bei Laktoseproblemen oder sehr knappem Kalorienbudget — sonst zahlst du für wenige Gramm.</em></div>
+      <div class="prow"><b>Casein</b><span>ca. 75–80 g / 100 g</span><em>Verdaut langsam und wird dick beim Anrühren. Als Abendmahlzeit oder Pudding-Ersatz angenehmer als Whey, im Ergebnis über den Tag aber gleichwertig.</em></div>
+      <div class="prow"><b>Erbsen- oder Sojaprotein</b><span>ca. 75–85 g / 100 g</span><em>Die vegane Variante. Soja hat ein vollständiges Aminosäureprofil, Erbse allein etwas weniger — Mischungen aus Erbse und Reis gleichen das aus.</em></div>
+      <div class="prow"><b>Mehrkomponenten</b><span>ca. 70–80 g / 100 g</span><em>Mischung aus schnellen und langsamen Quellen. Klingt durchdacht, macht in der Praxis kaum einen Unterschied.</em></div>
+    </div>
+
+    <p class="note">Nahrungsergänzungsmittel werden in Deutschland nicht wie Arzneimittel geprüft, bevor sie im Regal stehen. Verunreinigungen kommen vor — für Wettkampfsport gibt es dafür die Kölner Liste mit auf Dopingsubstanzen getesteten Produkten. Und die Reihenfolge bleibt: erst Kalorien, Protein, Schlaf und Training, dann Pulver. Kein Supplement rettet eine Woche mit vier Stunden Schlaf. Wenn du Medikamente nimmst oder Vorerkrankungen hast, kläre die Einnahme vorher ärztlich ab.</p>
+  </div>
+</section>
+
+<nav class="weeks" aria-label="Navigation">
+  <div class="wrap"><div class="navrow" id="weeknav"></div></div>
+  <div class="wrap"><div class="navrow filters" id="filterbar"><span class="filterlabel">Filter</span></div></div>
+</nav>
+
+<main id="weeks"></main>
+
+<dialog id="detail" aria-label="Rezept"><button class="close" id="closeBtn" aria-label="Schließen">&times;</button><div id="detailInner"></div></dialog>
+
+<div id="cook" aria-hidden="true">
+  <div class="cook-top">
+    <h4 id="cookTitle"></h4>
+    <button class="awake" id="awakeBtn" aria-pressed="false">Display an</button>
+    <button class="x" id="cookClose" aria-label="Kochmodus beenden">&times;</button>
+  </div>
+  <div class="progress"><span id="cookBar" style="width:0"></span></div>
+  <div class="cook-main">
+    <div class="cook-count" id="cookCount"></div>
+    <p class="cook-text" id="cookText"></p>
+    <div class="cook-ing" id="cookIng"></div>
+  </div>
+  <div class="cook-nav">
+    <button id="cookPrev">Zurück</button>
+    <button id="cookNext" class="primary">Weiter</button>
+  </div>
+</div>
+
+<div class="pickbar" id="pickbar"><span id="pickText"></span><button id="pickCancel">Abbrechen</button></div>
+
+<footer>
+  <div class="wrap">
+    <p>Portionen lassen sich in jedem Rezept ändern — die Zutatenmengen rechnen mit. Nährwerte gelten pro Portion und sind aus den einzelnen Zutaten gerechnet, nicht geschätzt: Grundlage ist die USDA FoodData Central (SR Legacy, gemeinfrei). Alle Fleisch-, Fisch-, Reis- und Getreidemengen beziehen sich auf das rohe Gewicht.</p>
+    <p>Was die Rechnung nicht kann: Öl, das in der Pfanne zurückbleibt, wird voll mitgezählt — die echten Werte liegen also eher etwas darunter. Für Skyr, Whey, Hüttenkäse und Hackfleisch sind Standardwerte hinterlegt; ein Blick auf deine Packung ist genauer als jede Datenbank. Preise sind Schätzungen nach deutschen Supermarktpreisen.</p>
+    <p>In keinem Rezept wird Schweinefleisch verwendet — auch nicht versteckt in Speck, Schinken, Wurst, Schmalz oder Gelatine.</p>
+    <p>Der Zielrechner nutzt die Mifflin-St-Jeor-Formel für den Grundumsatz und übliche Aktivitätsfaktoren. Solche Formeln treffen den echten Verbrauch auf etwa ±10 % — nimm das Ergebnis als Startpunkt und korrigiere nach zwei Wochen anhand der Waage.</p>\n    <p>Das ist ein Kochbuch, keine Ernährungsberatung. Bei gesundheitlichen Fragen oder wenn sich etwas ungewohnt anfühlt, sprich mit einer Ärztin oder einem Arzt.</p>
+  </div>
+</footer>
+
+<script>const IMG = {"1": "assets/1.jpg", "2": "assets/2.jpg", "3": "assets/3.jpg", "4": "assets/4.jpg", "5": "assets/5.jpg", "6": "assets/6.jpg", "7": "assets/7.jpg", "8": "assets/8.jpg", "9": "assets/9.jpg", "10": "assets/10.jpg", "11": "assets/11.jpg", "12": "assets/12.jpg", "13": "assets/13.jpg", "14": "assets/14.jpg", "15": "assets/15.jpg", "16": "assets/16.jpg", "17": "assets/17.jpg", "18": "assets/18.jpg", "19": "assets/19.jpg", "20": "assets/20.jpg", "21": "assets/21.jpg", "22": "assets/22.jpg", "23": "assets/23.jpg", "24": "assets/24.jpg", "25": "assets/25.jpg", "26": "assets/26.jpg", "27": "assets/27.jpg", "28": "assets/28.jpg", "29": "assets/29.jpg", "30": "assets/30.jpg", "31": "assets/31.jpg", "32": "assets/32.jpg", "33": "assets/33.jpg", "34": "assets/34.jpg", "35": "assets/35.jpg", "36": "assets/36.jpg", "37": "assets/37.jpg", "38": "assets/38.jpg", "39": "assets/39.jpg", "40": "assets/40.jpg", "41": "assets/41.jpg", "42": "assets/42.jpg", "43": "assets/43.jpg", "44": "assets/44.jpg", "45": "assets/45.jpg", "46": "assets/46.jpg", "47": "assets/47.jpg", "48": "assets/48.jpg", "49": "assets/49.jpg", "50": "assets/50.jpg", "51": "assets/51.jpg", "52": "assets/52.jpg", "53": "assets/53.jpg", "54": "assets/54.jpg", "55": "assets/55.jpg", "56": "assets/56.jpg", "57": "assets/57.jpg", "58": "assets/58.jpg", "59": "assets/59.jpg", "60": "assets/60.jpg"};
+const VID = {"hero": "assets/hero.webp", "law": "assets/law.webp"};
+[['heroVid','hero'],['lawVid','law']].forEach(([id,key])=>{
+  const el=document.getElementById(id);
+  if(el&&VID[key]) el.src=VID[key];
+});
+</script>
+<script>
+const R = [
+{w:1,d:1,i:1,t:"Harissa-Hähnchen mit Zitronen-Joghurt",note:"Rauchige Schärfe gegen kühle Säure, dazu Blumenkohl mit echten Röstaromen.",p:66,c:36,f:13,kcal:508,time:"35 min",srv:2,eur:3.20,tags:["gefluegel"],
+ ing:[["450 g","Hähnchenoberkeulen ohne Haut"],["2 EL","Harissa"],["1 TL","Kreuzkümmel, gemahlen"],["1","Blumenkohl (ca. 700 g), in Röschen"],["1 EL","Olivenöl"],["250 g","Skyr natur"],["1","Zitrone (Abrieb + Saft)"],["1 Zehe","Knoblauch, gerieben"],["60 g","Granatapfelkerne"],["1 Bund","glatte Petersilie"],["","Salz, schwarzer Pfeffer"]],
+ steps:["Ofen auf 220 °C Umluft. Blumenkohl mit einem halben Esslöffel Öl, Salz und Kreuzkümmel mischen, auf ein Blech legen — nicht stapeln, sonst dämpft er.","Hähnchen trocken tupfen, salzen, mit Harissa und dem restlichen Öl einreiben. Auf ein zweites Blech, beides 22–25 Minuten backen.","Blumenkohl in den letzten 5 Minuten nach oben schieben, bis die Kanten wirklich dunkelbraun sind.","Skyr mit Knoblauch, Zitronenabrieb, der Hälfte des Safts und Salz glattrühren.","Joghurt als Spiegel auf den Teller streichen, Hähnchen und Blumenkohl darauf. Granatapfel, Petersilie und restlicher Zitronensaft obendrauf."],
+ tip:"Der Joghurt gehört unter das Fleisch, nicht darüber. So bleibt die Harissa-Kruste sichtbar und knackt beim ersten Bissen noch."},
+{w:1,d:2,i:2,t:"Miso-Lachs mit Quetschkartoffeln",note:"Glasierter Lachs unterm Grill, Kartoffeln mit maximaler Kruste, Gurke als kühler Kontrapunkt.",p:37,c:69,f:28,kcal:663,time:"40 min",srv:2,eur:5.80,tags:["fisch"],
+ ing:[["2×130 g","Lachsfilet mit Haut"],["2 EL","helles Miso"],["1 EL","Sojasauce"],["2 TL","Honig"],["450 g","Drillinge oder kleine Festkocher"],["1 EL","Rapsöl"],["1","Salatgurke"],["2 EL","Reisessig"],["1 TL","Sesamöl"],["2 TL","Sesam, geröstet"],["","Salz"]],
+ steps:["Kartoffeln in Salzwasser 18 Minuten kochen, abgießen, kurz ausdampfen lassen.","Auf ein Blech legen, mit einem Glasboden flach drücken, mit Öl und Salz bepinseln. 20 Minuten bei 220 °C rösten.","Miso, Sojasauce und Honig verrühren. Lachs trocken tupfen, dick bestreichen.","Gurke in dünne Scheiben hobeln, mit Reisessig, Sesamöl, Salz und Sesam mischen. 10 Minuten ziehen lassen.","Lachs 3–4 Minuten unter den Backofengrill, bis die Glasur Blasen wirft und dunkle Flecken bekommt. Sofort servieren."],
+ tip:"Miso enthält Zucker und verbrennt schnell — deshalb Grill statt Pfanne und daneben stehen bleiben. Die dunklen Flecken sind das Ziel, ein durchgehend schwarzer Rand nicht."},
+{w:1,d:3,i:3,t:"Bulgogi-Bowl mit Kimchi",note:"Das fotogenste Gericht im Buch. Karamellisiertes Rinderhack, Kimchi, laufendes Eigelb.",p:59,c:58,f:19,kcal:655,time:"25 min",srv:2,eur:3.40,tags:["rind","schnell"],
+ ing:[["400 g","Rinderhack (5 % Fett)"],["3 EL","Sojasauce"],["1 EL","Reissirup oder Honig"],["1 EL","Gochujang"],["3 Zehen","Knoblauch, gerieben"],["1 TL","Sesamöl"],["100 g","Reis (Rohgewicht)"],["150 g","Kimchi"],["2","Eier"],["3","Frühlingszwiebeln"],["1 EL","Sesam"]],
+ steps:["Reis kochen. Sojasauce, Sirup, Gochujang, Knoblauch und Sesamöl zu einer Marinade verrühren.","Pfanne ohne Öl richtig heiß werden lassen. Hack in zwei Portionen hineingeben und flach drücken — je Seite 2 Minuten liegen lassen, bevor du rührst.","Marinade angießen, 2 Minuten einkochen lassen, bis alles glänzt.","Eier separat mit knusprigem Rand braten.","Reis in Schalen, Fleisch daneben, Kimchi als Farbblock, Ei obenauf, Frühlingszwiebel und Sesam darüber."],
+ tip:"Der Fehler bei magerem Hack ist Rühren. Wer es liegen lässt, bekommt braune Krusten statt grauer Krümel — und genau die tragen den ganzen Geschmack."},
+{w:1,d:4,i:4,t:"Garnelen mit Zucchini in Pfeffer-Skyr",note:"Cremig ohne Sahne. Das leichteste Gericht der Woche und trotzdem sättigend.",p:59,c:13,f:7,kcal:339,time:"20 min",srv:2,eur:5.50,tags:["fisch","schnell"],
+ ing:[["400 g","Garnelen, geschält"],["2","Zucchini"],["200 g","Skyr natur"],["30 g","Pecorino, fein gerieben"],["2 TL","schwarzer Pfeffer, grob"],["1 EL","Olivenöl"],["1","Zitrone (Abrieb)"],["1 Zehe","Knoblauch"],["","Salz"]],
+ steps:["Zucchini mit dem Sparschäler in lange Bänder ziehen, salzen, 10 Minuten in einem Sieb Wasser lassen — dann sind sie später nicht wässrig.","Pfeffer in der trockenen Pfanne 30 Sekunden rösten, bis es duftet. Öl und Knoblauch dazu.","Garnelen 90 Sekunden je Seite braten, herausnehmen.","Zucchinibänder kurz in der Pfanne schwenken, Pfanne vom Herd ziehen.","Skyr mit Pecorino und 3 EL Wasser glattrühren, unterheben, Garnelen zurück, Zitronenabrieb darüber."],
+ tip:"Pfanne wirklich vom Herd nehmen, bevor der Skyr hineinkommt. Über 70 °C gerinnt er und die Sauce wird körnig — das lässt sich nicht mehr retten."},
+{w:1,d:5,i:5,t:"Rotes Linsen-Dal mit weichem Ei",note:"Vegetarisch, sehr günstig, hält vier Stunden satt. Das Ei macht das Protein komplett.",p:40,c:80,f:14,kcal:585,time:"30 min",srv:2,eur:1.60,tags:["veg","guenstig"],
+ ing:[["180 g","rote Linsen"],["1","Zwiebel"],["2 Zehen","Knoblauch"],["20 g","Ingwer"],["2 TL","Currypulver"],["1 TL","Kurkuma"],["1 Dose","gehackte Tomaten (400 g)"],["200 g","Blattspinat"],["2","Eier"],["100 g","Skyr"],["1 EL","Rapsöl"],["1 Bund","Koriander"]],
+ steps:["Eier 6½ Minuten kochen, kalt abschrecken, schälen.","Zwiebel, Knoblauch und Ingwer fein hacken, in Öl glasig dünsten. Gewürze 30 Sekunden mitrösten, bis sie duften.","Linsen, Tomaten und 500 ml Wasser dazu, 15 Minuten köcheln bis die Linsen zerfallen.","Spinat unterrühren, bis er zusammenfällt. Kräftig salzen — Dal braucht mehr Salz, als man denkt.","In Schalen füllen, halbierte Eier daraufsetzen, Skyr im Zickzack darüber, Koriander obenauf."],
+ tip:"Gewürze immer im Fett anrösten, nie erst in die Flüssigkeit. Curcumin und die Aromastoffe im Curry sind fettlöslich — trocken in Wasser geworfen schmeckt es flach und mehlig."},
+
+{w:2,d:1,i:6,t:"Kabeljau in Tomaten-Oliven-Sugo",note:"Ein Topf, zwanzig Minuten, und es sieht aus wie aus einer Trattoria.",p:44,c:38,f:6,kcal:377,time:"25 min",srv:2,eur:4.90,tags:["fisch","schnell"],
+ ing:[["2×180 g","Kabeljaufilet"],["1 Dose","Cannellinibohnen (400 g)"],["1 Dose","Cherrytomaten (400 g)"],["60 g","schwarze Oliven"],["2 Zehen","Knoblauch"],["1 EL","Tomatenmark"],["1 EL","Olivenöl"],["1 TL","getrockneter Oregano"],["1 Bund","Basilikum"],["","Salz, Chiliflocken"]],
+ steps:["Knoblauch in Scheiben in Öl anschwitzen. Tomatenmark dazu und eine ganze Minute mitrösten, bis es dunkel wird.","Tomaten, Oregano und Chili dazu, 8 Minuten einkochen lassen.","Abgespülte Bohnen und Oliven unterrühren, salzen.","Fisch salzen und in den Sugo setzen, Deckel drauf, 8 Minuten bei kleiner Hitze ziehen lassen — nicht kochen.","Vom Herd, Basilikum darüberzupfen, mit einem Löffel Sauce über den Fisch servieren."],
+ tip:"Fisch pochiert man in der Sauce, statt ihn zu kochen. Sobald sich die Fasern in dicken Flocken lösen, ist er fertig — jede weitere Minute macht ihn trocken."},
+{w:2,d:2,i:7,t:"Puten-Souvlaki mit Tzatziki",note:"Der Protein-König der Woche. Spieße halten sich zwei Tage im Kühlschrank.",p:78,c:68,f:6,kcal:624,time:"35 min",srv:2,eur:3.60,tags:["gefluegel"],
+ ing:[["440 g","Putenbrust, in Würfeln"],["2 EL","Zitronensaft"],["1 EL","Olivenöl"],["2 TL","Oregano"],["3 Zehen","Knoblauch"],["120 g","Bulgur (Rohgewicht)"],["300 g","Skyr"],["1","Salatgurke"],["1","rote Zwiebel"],["1 Bund","Dill"],["","Salz, Pfeffer"]],
+ steps:["Pute mit Zitronensaft, Öl, Oregano, zwei geriebenen Knoblauchzehen und Salz mischen, mindestens 30 Minuten marinieren.","Bulgur nach Packung quellen lassen, mit gehacktem Dill und Zitrone abschmecken.","Gurke grob raspeln, kräftig ausdrücken — das ist der Schritt, den die meisten auslassen —, mit Skyr, restlichem Knoblauch und Salz mischen.","Fleisch auf Spieße stecken, in einer sehr heißen Grillpfanne 8–10 Minuten mit Vierteldrehungen braten.","Mit Bulgur, Tzatziki und roten Zwiebelringen anrichten."],
+ tip:"Putenbrust verzeiht keine Minute zu viel. Nimm sie bei 70 °C Kerntemperatur heraus und lass sie fünf Minuten ruhen — sie gart nach und bleibt saftig."},
+{w:2,d:3,i:8,t:"Thunfisch-Bohnen-Salat",note:"Kein Herd nötig. Das Notfallgericht für Tage, an denen das Training lang war.",p:48,c:37,f:11,kcal:433,time:"12 min",srv:2,eur:3.10,tags:["fisch","schnell"],
+ ing:[["2 Dosen","Thunfisch im eigenen Saft (à 150 g)"],["1 Dose","weiße Bohnen (400 g)"],["3","Eier"],["1","rote Zwiebel"],["2 EL","Kapern"],["200 g","Kirschtomaten"],["1 EL","Olivenöl"],["2 EL","Rotweinessig"],["1 Bund","Petersilie"],["","Salz, Pfeffer"]],
+ steps:["Eier 8 Minuten kochen, abschrecken, vierteln.","Zwiebel in feine Ringe schneiden und 10 Minuten in Essig legen — das nimmt die Schärfe und färbt sie rosa.","Bohnen abspülen, mit Thunfisch, halbierten Tomaten und Kapern mischen.","Öl und den Essig aus der Zwiebelschüssel angießen, salzen, pfeffern.","Eier und Zwiebeln obenauf verteilen, Petersilie grob darüber."],
+ tip:"Bohnen aus der Dose immer gründlich abspülen. Die Lake schmeckt metallisch und macht jeden Salat trüb — mit zwei Minuten Wasser wird daraus ein anderes Gericht."},
+{w:2,d:4,i:9,t:"Shakshuka mit Kichererbsen und Feta",note:"Frühstück, Abendessen, egal. Kommt in der Pfanne auf den Tisch.",p:31,c:53,f:22,kcal:519,time:"30 min",srv:2,eur:2.20,tags:["veg","guenstig"],
+ ing:[["4","Eier"],["1 Dose","Kichererbsen (400 g)"],["1 Dose","gehackte Tomaten (400 g)"],["2","rote Paprika"],["1","Zwiebel"],["2 Zehen","Knoblauch"],["1 TL","Kreuzkümmel"],["1 TL","geräuchertes Paprikapulver"],["60 g","Feta"],["1 EL","Olivenöl"],["1 Bund","Koriander"]],
+ steps:["Paprika und Zwiebel in Streifen schneiden, in Öl 8 Minuten weich schmoren.","Knoblauch und Gewürze eine Minute mitrösten.","Tomaten und abgespülte Kichererbsen dazu, 10 Minuten einkochen bis die Sauce dick genug ist, dass ein Löffel eine Spur zieht.","Vier Mulden formen, Eier hineingleiten lassen, salzen. Deckel drauf, 6–8 Minuten bei kleiner Hitze.","Feta darüberbröseln, Koriander obenauf, direkt aus der Pfanne essen."],
+ tip:"Die Sauce muss dick sein, bevor die Eier hineinkommen. Ist sie noch flüssig, sinken die Eier ein und verkochen, statt obenauf zu stocken."},
+{w:2,d:5,i:10,t:"Zitronen-Oregano-Hähnchen vom Blech",note:"Ein Blech, kaum Abwasch, und die Zitronenhälften karamellisieren mit.",p:56,c:34,f:9,kcal:416,time:"40 min",srv:2,eur:3.30,tags:["gefluegel"],
+ ing:[["440 g","Hähnchenbrust"],["2","Zucchini"],["2","Paprika"],["1","rote Zwiebel"],["2","Zitronen"],["1,5 EL","Olivenöl"],["2 TL","Oregano"],["3 Zehen","Knoblauch"],["","Salz, Pfeffer"]],
+ steps:["Ofen auf 210 °C Umluft. Gemüse in große Stücke schneiden — kleine Würfel verkochen zu Matsch.","Gemüse mit einem Esslöffel Öl, Oregano, Knoblauch und Salz auf dem Blech mischen, 15 Minuten vorbacken.","Hähnchen salzen, mit dem restlichen Öl einreiben, aufs Blech legen. Eine Zitrone halbieren und mit der Schnittfläche nach unten dazulegen.","Weitere 18 Minuten backen, bis die Zitronenhälften braun sind.","Fleisch 5 Minuten ruhen lassen, schräg aufschneiden, gebackene Zitrone darüberpressen."],
+ tip:"Gebackene Zitrone schmeckt völlig anders als rohe — runder, fast süß. Der Trick, mit dem ein Blechgericht plötzlich nach Restaurant schmeckt."},
+
+{w:3,d:1,i:11,t:"Pad Krapow mit Spiegelei",note:"Zwölf Minuten von der Pfanne auf den Teller. Schärfe, Basilikum, laufendes Eigelb.",p:47,c:52,f:29,kcal:653,time:"20 min",srv:2,eur:3.00,tags:["gefluegel","schnell"],
+ ing:[["400 g","Hähnchenhack"],["100 g","Jasminreis (Rohgewicht)"],["4","Thai-Chilis"],["4 Zehen","Knoblauch"],["2 EL","Austernsauce"],["1 EL","Fischsauce"],["1 TL","Zucker"],["2 Handvoll","Thai-Basilikum"],["2","Eier"],["1 EL","Rapsöl"],["1","Limette"]],
+ steps:["Reis aufsetzen. Chili und Knoblauch grob im Mörser zerstoßen — nicht schneiden, das Zerstoßen setzt mehr Aroma frei.","Wok sehr heiß, wenig Öl, Chili-Knoblauch-Paste 15 Sekunden anbraten.","Hack dazu, flach drücken, 2 Minuten unberührt lassen, dann zerteilen und durchbraten.","Austernsauce, Fischsauce, Zucker und einen Schuss Wasser dazu, kurz einkochen.","Pfanne vom Herd, Basilikum unterheben. Spiegeleier mit knusprigem Rand separat braten, alles über den Reis, Limette dazu."],
+ tip:"Basilikum kommt immer nach dem Herd. Es soll vom Restdampf zusammenfallen, nicht mitgaren — sonst ist das Aroma weg und die Blätter werden schwarz."},
+{w:3,d:2,i:12,t:"Vietnamesischer Rindfleischsalat",note:"Kaum Kalorien, viel Kraut, viel Säure. Das Gericht für heiße Tage.",p:52,c:22,f:24,kcal:503,time:"25 min",srv:2,eur:6.50,tags:["rind","schnell"],
+ ing:[["400 g","Rinderfilet oder Roastbeef"],["2 EL","Fischsauce"],["2","Limetten"],["1 TL","Zucker"],["2","Chilis"],["2 Zehen","Knoblauch"],["1","rote Zwiebel"],["1 Bund","Minze"],["1 Bund","Koriander"],["40 g","Erdnüsse, geröstet"],["1 TL","Rapsöl"]],
+ steps:["Fleisch trocken tupfen, salzen. Pfanne rauchig heiß, je Seite 90 Sekunden anbraten, dann 10 Minuten ruhen lassen.","Dressing: Fischsauce, Limettensaft, Zucker, gehackter Chili und Knoblauch verrühren, abschmecken bis es salzig-sauer-scharf gleichzeitig ist.","Zwiebel hauchdünn hobeln und kurz im Dressing ziehen lassen.","Fleisch quer zur Faser sehr dünn aufschneiden.","Fleisch, Kräuter und Zwiebel locker mischen, Dressing darüber, Erdnüsse zum Schluss."],
+ tip:"Quer zur Faser schneiden ist bei diesem Gericht keine Feinheit, sondern die halbe Miete. Längs geschnitten wirkt dasselbe Fleisch zäh, obwohl es perfekt gegart ist."},
+{w:3,d:3,i:13,t:"Mapo Tofu mit Rinderhack",note:"Seidentofu liefert das Protein, das Hack den Geschmack. Sichuan-Pfeffer macht den Rest.",p:48,c:55,f:23,kcal:609,time:"25 min",srv:2,eur:2.60,tags:["rind","schnell","guenstig"],
+ ing:[["400 g","Seidentofu"],["200 g","Rinderhack"],["2 EL","Doubanjiang (Bohnenpaste)"],["1 TL","Sichuan-Pfeffer"],["3 Zehen","Knoblauch"],["20 g","Ingwer"],["100 g","Reis (Rohgewicht)"],["300 ml","Brühe"],["1 EL","Speisestärke"],["3","Frühlingszwiebeln"],["1 EL","Rapsöl"]],
+ steps:["Reis aufsetzen. Sichuan-Pfeffer trocken rösten und im Mörser zerstoßen.","Hack in wenig Öl krümelig braten, bis es wirklich braun ist. Doubanjiang, Knoblauch und Ingwer eine Minute mitrösten, bis das Öl rot wird.","Brühe angießen, aufkochen.","Tofu in 2-cm-Würfel schneiden und vorsichtig hineingleiten lassen — ab jetzt nur noch schieben, nicht rühren.","Stärke mit Wasser anrühren, einrühren, 1 Minute binden lassen. Sichuan-Pfeffer und Frühlingszwiebeln darüber."],
+ tip:"Tofu wird mit der Rückseite des Löffels bewegt, nie mit der Kante. Seidentofu zerfällt sonst zu Brei — und der Reiz des Gerichts sind die intakten Würfel in der Sauce."},
+{w:3,d:4,i:14,t:"Teriyaki-Lachs-Donburi",note:"Glänzende Lachswürfel auf Reis, Edamame für zusätzliches Protein. Sehr fotogen.",p:45,c:62,f:28,kcal:703,time:"25 min",srv:2,eur:5.60,tags:["fisch","schnell"],
+ ing:[["300 g","Lachsfilet, gewürfelt"],["3 EL","Sojasauce"],["2 EL","Mirin"],["1 TL","Zucker"],["20 g","Ingwer"],["100 g","Sushireis (Rohgewicht)"],["120 g","Edamame, gepult"],["2 TL","Sesam"],["2 Blatt","Nori"],["30 g","eingelegter Ingwer"],["1 TL","Rapsöl"]],
+ steps:["Reis kochen. Sojasauce, Mirin, Zucker und geriebenen Ingwer zu einer Teriyaki-Sauce mischen.","Edamame 3 Minuten in Salzwasser kochen.","Lachswürfel trocken tupfen, in wenig Öl 2 Minuten scharf anbraten — nur außen bräunen, innen glasig lassen.","Hitze reduzieren, Sauce angießen und 1 Minute einkochen, bis sie am Fisch haftet und glänzt.","Reis in Schalen, Lachs mittig, Edamame daneben, Nori-Streifen, Sesam und eingelegter Ingwer obenauf."],
+ tip:"Lachs braucht kein zusätzliches Öl in der Pfanne, sobald die Würfel Kontakt haben — er gibt genug eigenes ab. Das spart bequem 80 kcal, ohne dass man es merkt."},
+{w:3,d:5,i:15,t:"Japanisches Hähnchen-Curry",note:"Die leichte Version: Gemüse trägt die Sauce, nicht Mehlschwitze.",p:60,c:86,f:10,kcal:671,time:"40 min",srv:2,eur:3.10,tags:["gefluegel"],
+ ing:[["420 g","Hähnchenbrust, gewürfelt"],["2","Karotten"],["200 g","Kartoffeln"],["1","Zwiebel"],["200 g","Brokkoli"],["2 TL","Currypulver"],["1 TL","Garam Masala"],["1 EL","Tomatenmark"],["1 EL","Sojasauce"],["600 ml","Hühnerbrühe"],["1 EL","Speisestärke"],["100 g","Reis (Rohgewicht)"],["1 TL","Rapsöl"]],
+ steps:["Zwiebel in Öl 5 Minuten goldbraun braten — das ist die Süße, die sonst der Zucker liefern müsste.","Currypulver, Garam Masala und Tomatenmark eine Minute mitrösten.","Karotten und Kartoffeln dazu, Brühe angießen, 15 Minuten köcheln.","Hähnchen und Brokkoli dazu, weitere 8 Minuten. Sojasauce unterrühren.","Stärke mit kaltem Wasser anrühren, einrühren, bis die Sauce Löffelrücken-Konsistenz hat. Mit Reis servieren."],
+ tip:"Ein Teil der Kartoffeln zerfällt beim Köcheln und bindet die Sauce mit. Deswegen reicht ein Löffel Stärke statt einer Mehlschwitze aus Butter und Mehl."},
+
+{w:4,d:1,i:16,t:"Chili con Carne mit Kakao",note:"Kocht sich selbst, schmeckt aufgewärmt besser. Der Kakao macht es dunkel und tief.",p:62,c:51,f:13,kcal:557,time:"50 min",srv:2,eur:2.80,tags:["rind","guenstig"],
+ ing:[["400 g","Rinderhack (5 %)"],["1 Dose","Kidneybohnen (400 g)"],["1 Dose","gehackte Tomaten (400 g)"],["1","Zwiebel"],["3 Zehen","Knoblauch"],["1 EL","Tomatenmark"],["2 TL","Kreuzkümmel"],["2 TL","geräuchertes Paprikapulver"],["1 TL","Kakaopulver, ungesüßt"],["300 ml","Rinderbrühe"],["100 g","Skyr"],["1","Limette"],["1 Bund","Koriander"]],
+ steps:["Hack ohne Öl in der heißen Pfanne in zwei Portionen wirklich braun braten, herausnehmen.","Zwiebel und Knoblauch im Bratensatz anschwitzen, Tomatenmark und Gewürze eine Minute mitrösten.","Fleisch zurück, Tomaten, Brühe und Kakao dazu. 35 Minuten offen köcheln lassen.","Bohnen in den letzten 10 Minuten dazugeben, damit sie nicht zerfallen.","Mit Limettensaft abschmecken, Skyr-Klecks und Koriander obenauf."],
+ tip:"Kakao ohne Zucker ersetzt hier die dunkle Röstnote, die sonst aus langem Schmoren käme. Ein Teelöffel — mehr, und es schmeckt nach Nachtisch."},
+{w:4,d:2,i:17,t:"Ofen-Schnitzel mit Skyr-Kartoffelsalat",note:"Knusprig ohne Fritteuse. Das Gericht, das nicht nach Diät aussieht.",p:73,c:81,f:8,kcal:697,time:"45 min",srv:2,eur:3.30,tags:["gefluegel"],
+ ing:[["440 g","Hähnchenbrust, flach geklopft"],["60 g","Cornflakes, ungesüßt"],["40 g","Semmelbrösel"],["2","Eiweiß"],["2 TL","Paprikapulver"],["400 g","festkochende Kartoffeln"],["200 g","Skyr"],["2 EL","Senf"],["2 EL","Weißweinessig"],["1","Schalotte"],["1 Bund","Schnittlauch"],["4","Radieschen"],["1 TL","Öl zum Bepinseln"]],
+ steps:["Kartoffeln in der Schale kochen, noch warm pellen und in Scheiben schneiden. Warm mit Essig und Salz mischen — warm ziehen sie die Säure überhaupt erst auf.","Cornflakes grob zerdrücken, mit Bröseln und Paprika mischen.","Fleisch salzen, in Eiweiß wenden, dann fest in die Panade drücken. Auf ein Gitter legen und dünn mit Öl bepinseln.","25 Minuten bei 200 °C Umluft backen, nicht wenden.","Skyr, Senf, gehackte Schalotte und Schnittlauch unter die Kartoffeln heben, Radieschenscheiben obenauf."],
+ tip:"Das Gitter statt des Blechs ist der ganze Trick: Die Luft kommt an die Unterseite, so bleibt sie knusprig statt weich zu dampfen."},
+{w:4,d:3,i:18,t:"Ofen-Frikadellen in Sugo mit Ricotta",note:"Zwei Fleischsorten, ein Löffel Ricotta, viel Basilikum. Sonntagsessen ohne Sonntagskalorien.",p:64,c:31,f:27,kcal:619,time:"45 min",srv:2,eur:3.40,tags:["rind","gefluegel"],
+ ing:[["220 g","Rinderhack (5 %)"],["220 g","Putenhack"],["1","Ei"],["40 g","Semmelbrösel"],["30 g","Parmesan, gerieben"],["2 Dosen","Cherrytomaten (à 400 g)"],["3 Zehen","Knoblauch"],["1 EL","Tomatenmark"],["90 g","Ricotta"],["1 Bund","Basilikum"],["1 EL","Olivenöl"],["","Salz, Pfeffer"]],
+ steps:["Beide Hacksorten mit Ei, Bröseln, Parmesan, Salz und Pfeffer mischen — kurz kneten, nicht lange, sonst werden sie fest.","Bällchen formen, auf ein Blech setzen, 12 Minuten bei 220 °C anbräunen.","Parallel Knoblauch in Öl anschwitzen, Tomatenmark mitrösten, Tomaten dazu, 10 Minuten einkochen, salzen.","Bällchen in den Sugo setzen, Ricotta in Klecksen daraufsetzen, 12 Minuten bei 200 °C fertig backen.","Basilikum großzügig darüber, mit einem Löffel Sauce servieren."],
+ tip:"Halb Rind, halb Pute ist kein Kompromiss, sondern die bessere Frikadelle: Das Rind bringt Geschmack, die Pute hält sie locker und drückt gleichzeitig das Fett."},
+{w:4,d:4,i:19,t:"Kichererbsen-Blumenkohl-Curry",note:"Vegetarisch, cremig, günstig. Der geröstete Blumenkohl macht den Unterschied zum Kantinencurry.",p:32,c:72,f:19,kcal:536,time:"35 min",srv:2,eur:1.90,tags:["veg","guenstig"],
+ ing:[["1 Dose","Kichererbsen (400 g)"],["1","Blumenkohl (700 g)"],["1","Zwiebel"],["3 Zehen","Knoblauch"],["20 g","Ingwer"],["2 TL","Currypulver"],["1 TL","Kurkuma"],["1 Dose","gehackte Tomaten (400 g)"],["200 g","Skyr"],["25 g","Mandelblättchen"],["1","Limette"],["1 Bund","Koriander"],["1 EL","Rapsöl"]],
+ steps:["Blumenkohl in Röschen mit einem halben Esslöffel Öl und Salz bei 220 °C 20 Minuten rösten, bis die Kanten schwarz werden.","Zwiebel, Knoblauch und Ingwer im restlichen Öl anschwitzen, Gewürze mitrösten.","Tomaten und abgespülte Kichererbsen dazu, 12 Minuten köcheln.","Topf vom Herd, Skyr einrühren — erst jetzt, sonst gerinnt er.","Blumenkohl unterheben, mit Limette abschmecken, Mandeln und Koriander darüber."],
+ tip:"Der Blumenkohl kommt erst am Ende dazu und wird nicht mitgekocht. So bleibt der geröstete Rand knusprig — sonst hättest du wieder gedämpften Blumenkohl in Sauce."},
+{w:4,d:5,i:20,t:"Steaksalat mit Chimichurri",note:"Das Abschlussgericht. Wenig Aufwand, maximaler Auftritt, knallgrüne Sauce.",p:58,c:54,f:12,kcal:552,time:"35 min",srv:2,eur:6.20,tags:["rind"],
+ ing:[["450 g","Rumpsteak"],["500 g","Kartoffeln, in Spalten"],["100 g","Rucola"],["200 g","Kirschtomaten"],["1 Bund","Petersilie"],["1 Bund","Koriander"],["2 EL","Rotweinessig"],["1,5 EL","Olivenöl"],["2 Zehen","Knoblauch"],["1 TL","Chiliflocken"],["1 TL","Oregano"],["","Salz, Pfeffer"]],
+ steps:["Kartoffelspalten mit einem halben Esslöffel Öl und Salz bei 220 °C 30 Minuten rösten.","Chimichurri: Kräuter fein hacken, mit Essig, restlichem Öl, Knoblauch, Chili, Oregano und Salz verrühren. 15 Minuten stehen lassen.","Steak eine halbe Stunde vorher aus dem Kühlschrank nehmen, trocken tupfen, salzen. In der rauchend heißen Pfanne je Seite 2–3 Minuten braten.","8 Minuten ruhen lassen — nicht anschneiden, der Saft läuft sonst auf das Brett statt im Fleisch zu bleiben.","Quer zur Faser aufschneiden, mit Rucola, Tomaten und Kartoffeln anrichten, Chimichurri großzügig darüber."],
+ tip:"Chimichurri wird gehackt, nicht gemixt. Im Mixer wird sie zu dunklem Brei; von Hand gehackt bleibt sie leuchtend grün und hat Textur — und genau das sieht man auf dem Teller."},
+
+{w:5,d:1,i:21,prep:1,t:"Sesam-Ingwer-Hähnchen-Bowls",note:"Die Basis-Box der Woche. Brokkoli bleibt bissfest, weil er nur blanchiert wird.",p:51,c:65,f:13,kcal:583,time:"35 min",srv:4,eur:2.90,tags:["gefluegel","prep"],keeps:"Hält 4 Tage im Kühlschrank. Nicht einfrieren — der Brokkoli wird beim Auftauen matschig.",
+ ing:[["720 g","Hähnchenbrust, gewürfelt"],["500 g","Brokkoli"],["200 g","Reis (Rohgewicht)"],["4 EL","Sojasauce"],["30 g","Ingwer, gerieben"],["4 Zehen","Knoblauch"],["2 EL","Reisessig"],["1 EL","Honig"],["2 TL","Sesamöl"],["3 EL","Sesam"],["4","Frühlingszwiebeln"],["1 EL","Rapsöl"]],
+ steps:["Reis kochen, auf einem Blech ausbreiten und komplett auskühlen lassen — warm eingefüllter Reis schwitzt in der Box und wird glitschig.","Brokkoli 3 Minuten in Salzwasser blanchieren, sofort in Eiswasser abschrecken. Das hält ihn vier Tage lang grün und knackig.","Hähnchen in wenig Öl portionsweise scharf anbraten, bis es echte braune Flecken hat.","Sojasauce, Ingwer, Knoblauch, Reisessig, Honig und Sesamöl anrühren, angießen und 2 Minuten einkochen bis alles glänzt.","Alles getrennt auskühlen lassen, dann in vier Boxen schichten: Reis unten, Hähnchen und Brokkoli nebeneinander, Sesam und Frühlingszwiebeln erst vor dem Essen darüber."],
+ tip:"Alles muss vollständig kalt sein, bevor der Deckel draufkommt. Warmer Dampf im geschlossenen Behälter ist der Grund, warum Meal Prep an Tag drei nach Kühlschrank schmeckt."},
+{w:5,d:2,i:22,prep:1,t:"Lachs-Spinat-Frittata",note:"Kalt essbar, direkt aus der Hand. Deckt Frühstück oder den Post-Training-Hunger.",p:43,c:9,f:30,kcal:486,time:"40 min",srv:4,eur:2.60,tags:["fisch","prep"],keeps:"Hält 4 Tage gekühlt und lässt sich portionsweise einfrieren.",
+ ing:[["10","Eier"],["300 g","Lachsfilet"],["250 g","Blattspinat"],["120 g","Feta"],["1","Zwiebel"],["2 Zehen","Knoblauch"],["150 g","Skyr"],["1","Zitrone (Abrieb)"],["1 Bund","Dill"],["1 TL","Olivenöl"],["","Salz, Pfeffer, Muskat"]],
+ steps:["Lachs 12 Minuten bei 180 °C garen, auskühlen lassen, grob in Flocken zerteilen.","Zwiebel und Knoblauch in Öl anschwitzen, Spinat portionsweise zusammenfallen lassen. Ausdrücken oder gut abtropfen — sonst wird die Frittata wässrig.","Eier mit Skyr, Zitronenabrieb, Salz, Pfeffer und Muskat verquirlen.","Spinat, Lachs, Feta und Dill in eine mit Backpapier ausgelegte Form geben, Eimasse darübergießen.","30 Minuten bei 170 °C backen, bis die Mitte gerade eben fest ist. Vollständig auskühlen, dann in vier Stücke schneiden."],
+ tip:"Bei 170 °C statt 200 °C backen. Eier bei hoher Hitze werden gummiartig und wässern nach dem Kühlen aus — bei sanfter Hitze bleibt die Frittata auch am vierten Tag zart."},
+{w:5,d:3,i:23,prep:1,t:"Marokkanischer Puten-Kichererbsen-Topf",note:"Der Eintopf, der aufgewärmt besser schmeckt als frisch. Friert perfekt ein.",p:52,c:51,f:12,kcal:507,time:"45 min",srv:4,eur:2.70,tags:["gefluegel","prep"],keeps:"Hält 4 Tage gekühlt, 3 Monate im Gefrierfach. Aufwärmen mit einem Schuss Wasser.",
+ ing:[["640 g","Putengeschnetzeltes"],["2 Dosen","Kichererbsen (à 400 g)"],["1 Dose","gehackte Tomaten (400 g)"],["2","Zwiebeln"],["3 Zehen","Knoblauch"],["2 TL","Kreuzkümmel"],["2 TL","Ras el-Hanout"],["1 TL","Zimt"],["60 g","getrocknete Aprikosen"],["600 ml","Hühnerbrühe"],["40 g","Mandeln, gehobelt"],["1 Bund","Koriander"],["1 EL","Olivenöl"]],
+ steps:["Pute portionsweise scharf anbraten, herausnehmen. Nicht alles auf einmal — sonst kocht das Fleisch im eigenen Saft statt zu bräunen.","Zwiebeln und Knoblauch anschwitzen, Gewürze eine Minute mitrösten.","Tomaten, Brühe, gehackte Aprikosen und Kichererbsen dazu, Fleisch zurück in den Topf.","25 Minuten offen köcheln lassen, bis die Sauce sämig ist. Kräftig salzen.","Vollständig auskühlen lassen, auf vier Boxen verteilen. Mandeln und Koriander erst beim Essen darüber."],
+ tip:"Die Aprikosen ersetzen den Zucker, den solche Eintöpfe sonst brauchen, und geben gleichzeitig Ballaststoffe. Klein hacken, damit sie sich auflösen statt als süße Klumpen aufzufallen."},
+{w:5,d:4,i:24,prep:1,t:"Rind-Burrito-Bowls",note:"Der Favorit für nach dem Training. Limettenreis hält die Box frisch.",p:48,c:72,f:14,kcal:600,time:"35 min",srv:4,eur:2.60,tags:["rind","prep"],keeps:"Hält 4 Tage gekühlt. Fleisch und Reis lassen sich einfrieren, Salsa und Limette frisch dazu.",
+ ing:[["700 g","Rinderhack (5 %)"],["1 Dose","schwarze Bohnen (400 g)"],["200 g","Reis (Rohgewicht)"],["200 g","Mais"],["2","rote Zwiebeln"],["3 Zehen","Knoblauch"],["2 TL","Kreuzkümmel"],["2 TL","geräuchertes Paprikapulver"],["1 EL","Tomatenmark"],["3","Limetten"],["1 Bund","Koriander"],["200 g","Kirschtomaten"],["1 EL","Rapsöl"]],
+ steps:["Reis kochen, auskühlen lassen, mit Saft von zwei Limetten und gehacktem Koriander mischen.","Hack ohne Öl in zwei Portionen richtig braun braten.","Eine gehackte Zwiebel und Knoblauch dazu, Gewürze und Tomatenmark eine Minute mitrösten, mit 100 ml Wasser ablöschen und einkochen.","Bohnen abspülen, mit Mais mischen. Zweite Zwiebel fein würfeln, mit halbierten Tomaten, Limettensaft und Salz zu einer Salsa mischen.","In vier Boxen schichten: Reis, Fleisch, Bohnen-Mais. Salsa in ein separates kleines Gefäß — sie wässert sonst alles."],
+ tip:"Der Limettensaft im Reis ist nicht nur Geschmack: Die Säure verlangsamt das Nachhärten der Stärke, sodass der Reis am dritten Tag noch locker statt körnig ist."},
+{w:5,d:5,i:25,prep:1,t:"Griechische Hähnchen-Bulgur-Boxen",note:"Die kalte Box für Bürotage. Schmeckt am zweiten Tag besser als am ersten.",p:55,c:62,f:16,kcal:581,time:"35 min",srv:4,eur:3.00,tags:["gefluegel","prep"],keeps:"Hält 4 Tage gekühlt und wird kalt gegessen. Nicht einfrieren.",
+ ing:[["720 g","Hähnchenbrust"],["200 g","Bulgur (Rohgewicht)"],["2","Salatgurken"],["300 g","Kirschtomaten"],["1","rote Zwiebel"],["120 g","Feta"],["80 g","Kalamata-Oliven"],["3","Zitronen"],["2 EL","Olivenöl"],["3 TL","Oregano"],["3 Zehen","Knoblauch"],["1 Bund","Dill"]],
+ steps:["Hähnchen mit Saft von einer Zitrone, einem Esslöffel Öl, Oregano, Knoblauch und Salz mindestens 20 Minuten marinieren.","Bulgur quellen lassen, mit Zitronensaft, restlichem Öl, Dill und Salz abschmecken. Auskühlen lassen.","Fleisch in der heißen Grillpfanne 10 Minuten braten, 5 Minuten ruhen lassen, dann in Scheiben schneiden.","Gurke entkernen und würfeln — die Kerne sind das Wasser, das die Box am dritten Tag ruiniert.","Auf vier Boxen verteilen: Bulgur unten, Hähnchen, Gurke, Tomaten, Zwiebel, Oliven und Feta obenauf."],
+ tip:"Bulgur nimmt Dressing über Nacht komplett auf. Deshalb ruhig etwas mehr Zitrone und Salz als nötig — was am ersten Tag fast zu kräftig schmeckt, sitzt am dritten genau richtig."},
+
+{w:6,d:1,i:26,t:"Skyr-Bowl mit Beeren und Erdnussmus",note:"Zwei Minuten Arbeit, vierzig Gramm Protein. Das Standardfrühstück, wenn es schnell gehen muss.",p:56,c:53,f:8,kcal:484,time:"5 min",srv:1,eur:2.10,tags:["veg","schnell","fruehstueck"],
+ ing:[["250 g","Skyr natur"],["30 g","Whey-Protein, Vanille (optional)"],["30 g","Haferflocken"],["120 g","Beeren, frisch oder TK"],["1 TL","Erdnussmus"],["1 TL","Honig (optional)"],["1 Prise","Zimt"]],
+ steps:["Haferflocken in einer trockenen Pfanne 3 Minuten rösten, bis sie duften. Das ist der ganze Unterschied zu matschigem Müsli.","Skyr mit Whey und einem Schuss Wasser glattrühren — ohne Wasser wird es zu fest zum Löffeln.","In eine Schale füllen, Beeren und geröstete Haferflocken darauf.","Erdnussmus kurz in der Mikrowelle erwärmen, damit es sich ziehen lässt, im Zickzack darüber.","Nüsse und Zimt obenauf."],
+ tip:"Wenn du Whey weglässt, kommst du auf etwa 28 g Protein — dann nimm 300 g Skyr und ein Ei dazu, sonst fehlt dir der Block."},
+{w:6,d:2,i:27,t:"Rührei-Brot mit Hüttenkäse",note:"Das herzhafte Frühstück. Hüttenkäse macht das Rührei cremig, ohne Butter oder Sahne.",p:38,c:33,f:23,kcal:486,time:"10 min",srv:1,eur:2.40,tags:["veg","schnell","fruehstueck"],
+ ing:[["2","Eier"],["2","Eiweiß"],["100 g","Hüttenkäse"],["1 Scheibe","Sauerteigbrot"],["50 g","Avocado"],["1 Bund","Schnittlauch"],["1 TL","Olivenöl"],["","Salz, Pfeffer, Chiliflocken"]],
+ steps:["Brot toasten, bis es wirklich knusprig ist.","Eier und Eiweiß mit Salz verquirlen, Öl in die kalte Pfanne, Eier hinein, erst dann die Platte auf mittlere Hitze.","Langsam mit dem Spatel zusammenschieben, vom Herd nehmen, solange es noch glänzt — es gart nach.","Hüttenkäse unterheben, damit es cremig wird.","Auf das Brot geben, Avocadoscheiben, Schnittlauch, Chili und Pfeffer darüber."],
+ tip:"Rührei gehört in die kalte Pfanne und auf mittlere Hitze. Heiß angebraten wird es gummiartig und lässt Wasser — cremig wird es nur langsam."},
+{w:6,d:3,i:28,t:"Schoko-Overnight-Oats",note:"Abends zwei Minuten, morgens fertig. Schmeckt wie Dessert, macht bis mittags satt.",p:57,c:65,f:11,kcal:555,time:"5 min + über Nacht",srv:1,eur:1.80,tags:["veg","schnell","fruehstueck","prep"],keeps:"Hält 3 Tage im Kühlschrank — mach direkt drei Gläser auf einmal.",
+ ing:[["45 g","Haferflocken"],["200 g","Skyr oder Magerquark"],["30 g","Whey-Protein, Schoko"],["1 EL","Kakaopulver, ungesüßt"],["1 TL","Chiasamen"],["100 ml","Milch"],["1/2","Banane"],["5 g","Kakaonibs oder Zartbitterschokolade"],["1 Prise","Salz"]],
+ steps:["Haferflocken, Kakao, Whey, Chia und Salz trocken vermischen — trocken zuerst, sonst klumpt das Proteinpulver.","Skyr und Milch dazu, glattrühren, bis keine Nester mehr da sind.","In ein Glas füllen, Deckel drauf, über Nacht in den Kühlschrank.","Morgens umrühren; ist es zu fest, einen Schuss Milch dazu.","Bananenscheiben und Kakaonibs obenauf."],
+ tip:"Die Prise Salz ist nicht optional. Ohne sie schmeckt Kakao mit Proteinpulver flach und kreidig — mit ihr schmeckt es nach Schokolade."},
+{w:6,d:4,i:29,t:"Frühstücks-Frittata-Muffins",note:"Sechs Stück am Sonntag, drei Tage Frühstück erledigt. Kalt oder warm.",p:28,c:10,f:21,kcal:338,time:"35 min",srv:3,eur:1.50,tags:["veg","fruehstueck","prep","guenstig"],keeps:"Hält 4 Tage gekühlt, lässt sich einfrieren und in der Mikrowelle auftauen.",
+ ing:[["8","Eier"],["100 g","Hüttenkäse"],["150 g","Blattspinat"],["1","rote Paprika"],["80 g","Feta"],["3","Frühlingszwiebeln"],["1 TL","Olivenöl"],["","Salz, Pfeffer, Muskat"]],
+ steps:["Ofen auf 170 °C. Muffinform gut einfetten oder Papierförmchen nutzen.","Paprika fein würfeln, Spinat kurz in der Pfanne zusammenfallen lassen und gut ausdrücken.","Eier mit Hüttenkäse, Salz, Pfeffer und Muskat verquirlen.","Gemüse, Feta und Frühlingszwiebeln in die Förmchen verteilen, Eimasse darübergießen — nur zu drei Vierteln füllen, sie gehen auf.","22 Minuten backen, bis sie gerade fest sind. In der Form auskühlen lassen."],
+ tip:"Sie fallen nach dem Backen etwas zusammen, das ist normal. Wer sie hochgewölbt behalten will, backt bei niedriger Hitze länger statt bei hoher kürzer."},
+{w:6,d:5,i:30,t:"Quark-Pancakes mit Beeren",note:"Das Wochenendfrühstück. Sieht aus wie Sünde, hat mehr Protein als ein Steak.",p:62,c:56,f:20,kcal:637,time:"20 min",srv:1,eur:1.90,tags:["veg","fruehstueck"],
+ ing:[["200 g","Magerquark"],["2","Eier"],["35 g","Haferflocken, fein gemahlen"],["20 g","Whey-Protein, Vanille"],["1 TL","Backpulver"],["120 g","Beeren"],["50 g","Skyr"],["1 TL","Honig"],["1 TL","Rapsöl"],["1 Prise","Salz"]],
+ steps:["Haferflocken im Mixer zu Mehl mahlen, mit Backpulver, Whey und Salz mischen.","Quark und Eier unterrühren, 5 Minuten stehen lassen — der Teig zieht an und wird dicker.","Pfanne auf mittlere Hitze, dünn ölen. Esslöffelweise kleine, dicke Taler setzen.","Erst wenden, wenn oben Bläschen aufsteigen und die Ränder matt werden. Zweite Seite 90 Sekunden.","Stapeln, Skyr, Beeren und einen dünnen Faden Honig darüber."],
+ tip:"Klein und dick statt groß und dünn. Protein-Pancakes haben kein Gluten, das sie zusammenhält — große Fladen brechen beim Wenden auseinander."},
+{w:6,d:6,i:31,t:"Menemen mit Feta",note:"Türkisches Frühstück aus einer Pfanne. Zehn Minuten, wenn die Paprika schon geschnitten ist.",p:37,c:55,f:28,kcal:606,time:"20 min",srv:1,eur:1.80,tags:["veg","fruehstueck","guenstig"],
+ ing:[["3","Eier"],["2","Spitzpaprika"],["2","Tomaten"],["40 g","Feta"],["1 TL","Olivenöl"],["1 TL","Paprikamark oder Tomatenmark"],["1 Prise","Chiliflocken"],["1 Bund","Petersilie"],["1 Scheibe","Brot"],["","Salz, Pfeffer"]],
+ steps:["Paprika in Streifen in Öl 6 Minuten weich schmoren.","Paprikamark und Chili kurz mitrösten, Tomaten würfeln und dazugeben, 5 Minuten einkochen.","Eier direkt in die Pfanne aufschlagen und mit dem Spatel grob durchziehen — nicht verquirlen, es sollen Ei-Fetzen sichtbar bleiben.","Vom Herd nehmen, solange die Eier noch weich sind.","Feta darüberbröseln, Petersilie und Pfeffer, mit Brot essen."],
+ tip:"Eier bei Menemen werden nie vorher verquirlt. Der Reiz sind die weißen und gelben Stellen im roten Gemüse — ein durchgemischtes Rührei sieht aus wie Matsch."},
+
+{w:7,d:1,i:32,t:"Schoko-Erdnuss-Shake",note:"Nach dem Training, in zwei Minuten. Dick genug, dass man ihn löffeln möchte.",p:56,c:51,f:8,kcal:475,time:"3 min",srv:1,eur:1.60,tags:["veg","schnell","shake","snack"],
+ ing:[["30 g","Whey-Protein, Schoko"],["200 g","Skyr"],["1","Banane, gefroren"],["1 TL","Erdnussmus"],["1 TL","Kakaopulver"],["250 ml Wasser","Milch oder Wasser"],["1 Prise","Salz"],["3","Eiswürfel"]],
+ steps:["Banane am Vortag in Scheiben schneiden und einfrieren — das macht den Shake dick, ohne dass du mehr Kalorien brauchst.","Flüssigkeit zuerst in den Mixer, dann Pulver, dann Gefrorenes. In der Reihenfolge klumpt nichts.","30 Sekunden auf höchster Stufe mixen.","Abschmecken: zu dick, ein Schuss Wasser; zu dünn, ein paar Eiswürfel nach.","Sofort trinken, sonst setzt sich das Pulver ab."],
+ tip:"Die gefrorene Banane ist der ganze Trick. Frische Banane plus Eis macht den Shake wässrig, gefrorene macht ihn cremig wie ein Milchshake."},
+{w:7,d:2,i:33,t:"Grüner Mango-Recovery-Shake",note:"Für nach der langen Einheit: Kohlenhydrate, Protein und Flüssigkeit auf einmal.",p:43,c:37,f:4,kcal:333,time:"3 min",srv:1,eur:1.70,tags:["veg","schnell","shake","snack"],
+ ing:[["30 g","Whey-Protein, neutral oder Vanille"],["150 g","Mango, gefroren"],["50 g","Blattspinat"],["150 g","Skyr"],["1 TL","Chiasamen"],["250 ml","Wasser"],["1/2","Limette"],["1 Prise","Salz"]],
+ steps:["Spinat mit dem Wasser zuerst allein mixen, bis keine Blattstücke mehr zu sehen sind.","Mango, Skyr, Whey und Chia dazu, nochmal 30 Sekunden mixen.","Limettensaft und Salz unterrühren.","Zu dick? Wasser nach. Kalt servieren.","Innerhalb einer Stunde nach der Einheit trinken."],
+ tip:"Spinat schmeckt man in dieser Menge nicht, aber er färbt. Wer die Farbe nicht mag, nimmt Grünkohl — der ist noch neutraler und mixt sich genauso weg."},
+{w:7,d:3,i:34,t:"Hüttenkäse-Bowl mit Tomate",note:"Der herzhafte Snack für nachmittags. Kein Kochen, kein Abwasch.",p:23,c:21,f:6,kcal:217,time:"5 min",srv:1,eur:1.30,tags:["veg","schnell","snack","guenstig"],
+ ing:[["200 g","Hüttenkäse"],["100 g","Kirschtomaten"],["1/2","Salatgurke"],["1 Bund","Schnittlauch"],["1 TL","Olivenöl"],["1 TL","Rotweinessig"],["","Salz, schwarzer Pfeffer"]],
+ steps:["Tomaten halbieren, Gurke würfeln, beides salzen und 5 Minuten ziehen lassen.","Das ausgetretene Wasser abgießen — sonst wird der Hüttenkäse wässrig.","Hüttenkäse in eine Schale geben, Gemüse darauf.","Essig und Öl darüber, kräftig pfeffern.","Schnittlauch obenauf."],
+ tip:"Hüttenkäse braucht mehr Säure und Pfeffer, als man denkt. Ohne Essig schmeckt er nach nichts, mit Essig plötzlich nach Essen."},
+{w:7,d:4,i:35,t:"Protein-Energyballs",note:"Drei Stück sind ein Snack. Einmal rollen, eine Woche Vorrat.",p:9,c:24,f:6,kcal:168,time:"15 min",srv:6,eur:0.90,tags:["veg","snack","prep","guenstig"],keeps:"Hält 2 Wochen im Kühlschrank, 3 Monate im Gefrierfach.",
+ ing:[["120 g","Datteln, entsteint"],["60 g","Haferflocken"],["40 g","Whey-Protein, Schoko"],["2 EL","Erdnussmus"],["1 EL","Kakaopulver"],["2 EL","Wasser"],["15 g","Kokosraspeln"],["1 Prise","Salz"]],
+ steps:["Datteln 10 Minuten in heißem Wasser einweichen, dann gut abtropfen.","Haferflocken im Mixer grob mahlen, Datteln, Erdnussmus, Whey, Kakao und Salz dazu.","Mixen, bis eine klebrige Masse entsteht. Zu trocken? Löffelweise Wasser dazu.","Mit feuchten Händen zu Kugeln rollen — feucht, sonst klebt alles an den Fingern.","In Kokosraspeln wälzen, 30 Minuten kalt stellen."],
+ tip:"Whey macht die Masse trocken und mehlig, wenn zu viel davon drin ist. Vierzig Gramm auf diese Menge ist die Grenze — mehr, und es schmeckt nach Kreide."},
+{w:7,d:5,i:36,t:"Skyr-Beeren-Eis",note:"Nachtisch, der ins Ziel passt. Schmeckt wie Frozen Yogurt, ist im Grunde Skyr.",p:39,c:38,f:3,kcal:321,time:"5 min + Gefrierzeit",srv:1,eur:1.20,tags:["veg","schnell","snack","prep"],keeps:"Am besten direkt nach dem Mixen. Länger eingefroren wird es hart — 10 Minuten antauen lassen.",
+ ing:[["200 g","Skyr"],["200 g","Beeren, gefroren"],["20 g","Whey-Protein, Vanille"],["1 TL","Honig oder Süßstoff"],["1 TL","Zitronensaft"],["1 Prise","Salz"]],
+ steps:["Gefrorene Beeren, Skyr, Whey und Honig in den Standmixer oder eine hohe Schüssel geben.","Mit dem Pürierstab kurz und kräftig durchgehen, immer wieder von den Wänden schieben.","Nur so lange mixen, bis es cremig ist — mixt man länger, wird es durch die Wärme wieder flüssig.","Zitronensaft und Salz unterrühren.","Sofort essen oder 30 Minuten ins Gefrierfach für festere Konsistenz."],
+ tip:"Die Beeren müssen gefroren sein und der Skyr eiskalt. Alles, was Wärme in die Masse bringt, macht aus Eis einen Smoothie."},
+{w:7,d:6,i:37,t:"Knusper-Kichererbsen",note:"Der Ersatz für Chips. Salzig, knackig, und du kannst die ganze Schale essen.",p:9,c:28,f:4,kcal:177,time:"40 min",srv:4,eur:0.60,tags:["veg","snack","prep","guenstig"],keeps:"Nur am ersten Tag richtig knusprig. Offen aufbewahren, nie in einer Dose — sonst werden sie weich.",
+ ing:[["2 Dosen","Kichererbsen (à 400 g)"],["1 EL","Olivenöl"],["2 TL","geräuchertes Paprikapulver"],["1 TL","Kreuzkümmel"],["1/2 TL","Knoblauchpulver"],["1 Prise","Cayennepfeffer"],["","Salz"]],
+ steps:["Kichererbsen abspülen und mit einem Küchentuch wirklich trocken reiben — feuchte Kichererbsen werden nie knusprig, sondern ledrig.","Lose Schalen, die sich dabei lösen, wegwerfen.","Mit Öl und Salz mischen, auf ein Blech, 30 Minuten bei 200 °C rösten, dabei zweimal schütteln.","Aus dem Ofen nehmen und erst jetzt mit den Gewürzen mischen — im Ofen würden Paprika und Kreuzkümmel verbrennen.","Offen auskühlen lassen, dabei werden sie noch knuspriger."],
+ tip:"Gewürze immer nach dem Rösten. Das ist der Unterschied zwischen rauchig-würzig und verbrannt-bitter, und fast jedes Rezept im Netz macht es falsch."},
+
+{w:8,d:1,i:53,t:"Hähnchen-Gurken-Salat mit Skyr-Dill",note:"Der Klassiker für Defizit-Tage: sehr viel Protein, sehr wenig drumherum.",p:72,c:24,f:8,kcal:463,time:"20 min",srv:2,eur:3.10,tags:["gefluegel","schnell","bombe"],
+ ing:[["500 g","Hähnchenbrust"],["2","Salatgurken"],["250 g","Skyr natur"],["1","rote Zwiebel"],["6","Radieschen"],["1 Bund","Dill"],["2 EL","Weißweinessig"],["1 TL","Senf"],["1 TL","Olivenöl"],["","Salz, schwarzer Pfeffer"]],
+ steps:["Hähnchen salzen, in der heißen Pfanne mit dem Öl je Seite 5 Minuten braten, 5 Minuten ruhen lassen.","Gurken längs halbieren, Kerne mit einem Löffel herauskratzen, in dicke Halbmonde schneiden. Salzen und 10 Minuten abtropfen lassen.","Skyr mit Essig, Senf, gehacktem Dill, Salz und viel Pfeffer glattrühren.","Zwiebel in feine Ringe, Radieschen in Scheiben schneiden.","Fleisch quer zur Faser aufschneiden, alles locker mit dem Dressing mischen."],
+ tip:"Die Gurkenkerne sind reines Wasser. Wer sie drin lässt, hat nach zehn Minuten eine Suppe statt eines Salats — mit einem Löffel sind sie in Sekunden raus."},
+{w:8,d:2,i:54,t:"Ofen-Kabeljau mit grünen Bohnen",note:"Dreihundert Kalorien, fast fünfzig Gramm Protein. Das effizienteste Gericht im Buch.",p:37,c:22,f:2,kcal:242,time:"25 min",srv:2,eur:5.20,tags:["fisch","schnell","bombe"],
+ ing:[["2×180 g","Kabeljaufilet"],["300 g","grüne Bohnen"],["200 g","Kirschtomaten"],["1","Zitrone"],["2 EL","Kapern"],["2 Zehen","Knoblauch"],["1 TL","Olivenöl"],["1 Bund","Petersilie"],["","Salz, Chiliflocken"]],
+ steps:["Ofen auf 200 °C. Bohnen 4 Minuten in Salzwasser blanchieren, abgießen.","Bohnen, halbierte Tomaten, Knoblauchscheiben und Kapern auf ein Blech geben, mit dem Öl und Salz mischen.","Fisch salzen, daraufsetzen, Zitronenscheiben darüberlegen.","12 Minuten backen, bis sich der Fisch in dicken Flocken löst.","Petersilie und Chiliflocken darüber, Zitronensaft ausdrücken."],
+ tip:"Kabeljau ist bei 55 °C Kerntemperatur fertig und zerfällt bei 65 °C zu Watte. Wenn du keine Thermometer hast: einmal mit der Gabel drehen — löst er sich in Blättern, sofort raus."},
+{w:8,d:3,i:55,t:"Garnelen mit Blumenkohlreis",note:"Wok-Gericht ohne Kohlenhydrate. Zwanzig Minuten von Anfang bis Teller.",p:56,c:34,f:3,kcal:363,time:"20 min",srv:2,eur:5.40,tags:["fisch","schnell","bombe"],
+ ing:[["450 g","Garnelen, geschält"],["600 g","Blumenkohl"],["150 g","Erbsen"],["3 Zehen","Knoblauch"],["1","Zitrone"],["1 EL","Olivenöl"],["1 TL","Chiliflocken"],["1 Bund","Petersilie"],["","Salz, Pfeffer"]],
+ steps:["Blumenkohl grob zerteilen und im Mixer in kurzen Stößen zu reiskorngroßen Krümeln zerkleinern — nicht durchlaufen lassen, sonst wird Brei daraus.","Pfanne trocken und heiß, Blumenkohl 5 Minuten unter Rühren rösten, bis er nach Nuss duftet. Salzen, herausnehmen.","Öl, Knoblauch und Chili in die Pfanne, Garnelen 90 Sekunden je Seite braten.","Erbsen dazu, eine Minute mitziehen lassen.","Blumenkohl zurück, Zitronenabrieb und -saft, Petersilie unterheben."],
+ tip:"Blumenkohlreis muss trocken geröstet werden, nicht gedünstet. In der beschichteten Pfanne ohne Öl bei voller Hitze verliert er sein Wasser und schmeckt geröstet statt nach gedämpftem Kohl."},
+{w:8,d:4,i:56,t:"Putenpfanne mit Paprika",note:"Ein Topf, eine Platte, achtundfünfzig Gramm Protein. Das Arbeitspferd der Cut-Woche.",p:71,c:33,f:6,kcal:461,time:"25 min",srv:2,eur:3.40,tags:["gefluegel","schnell","bombe"],
+ ing:[["500 g","Putenbrust, in Streifen"],["3","Paprika"],["2","Zucchini"],["1","rote Zwiebel"],["3 Zehen","Knoblauch"],["1 EL","Tomatenmark"],["2 TL","geräuchertes Paprikapulver"],["1 TL","Kreuzkümmel"],["1 TL","Olivenöl"],["100 g","Skyr"],["1 Bund","Petersilie"],["","Salz, Pfeffer"]],
+ steps:["Pute trocken tupfen, salzen. Pfanne sehr heiß, Fleisch in zwei Portionen je 3 Minuten scharf anbraten, herausnehmen.","Öl, Zwiebel und Paprika in die Pfanne, 6 Minuten bei hoher Hitze rösten, bis dunkle Stellen entstehen.","Zucchini dazu, weitere 4 Minuten.","Knoblauch, Tomatenmark und Gewürze eine Minute mitrösten, mit einem Schuss Wasser ablöschen.","Fleisch zurück, vom Herd, Skyr unterrühren, Petersilie darüber."],
+ tip:"Gemüse braucht Platz und Hitze, sonst dünstet es. Lieber in zwei Runden braten als alles auf einmal in die Pfanne kippen — das ist der Unterschied zwischen Röstaromen und lauwarmem Gemüsewasser."},
+{w:8,d:5,i:57,t:"Eiweiß-Omelett mit Hüttenkäse",note:"Frühstück für Cut-Tage: sättigt wie ein volles Frühstück, kostet die Hälfte.",p:48,c:17,f:10,kcal:350,time:"12 min",srv:1,eur:1.90,tags:["veg","schnell","bombe","fruehstueck"],
+ ing:[["6","Eiweiß"],["1","Ei"],["150 g","Hüttenkäse"],["100 g","Blattspinat"],["3","Frühlingszwiebeln"],["1 TL","Olivenöl"],["1 Bund","Schnittlauch"],["","Salz, Pfeffer, Muskat"]],
+ steps:["Spinat in der trockenen Pfanne zusammenfallen lassen, herausnehmen und gut ausdrücken.","Eiweiß mit dem ganzen Ei, Salz und Muskat verquirlen — nur bis es gleichmäßig ist, nicht schaumig.","Öl in die Pfanne, Eimasse hinein, bei mittlerer Hitze stocken lassen und die Ränder immer wieder zur Mitte ziehen.","Wenn die Oberfläche noch leicht glänzt: Spinat, Hüttenkäse und Frühlingszwiebeln auf eine Hälfte geben.","Zusammenklappen, Pfanne vom Herd, eine Minute nachziehen lassen. Schnittlauch und Pfeffer darüber."],
+ tip:"Reines Eiweiß wird schnell gummiartig. Das eine ganze Ei bringt genug Fett mit, damit es zart bleibt — ohne das schmeckt ein Eiweiß-Omelett wie Radiergummi."},
+{w:8,d:6,i:58,t:"Thunfisch-Skyr-Dip mit Gemüse",note:"Der Snack, wenn nachmittags der Hunger kommt und nichts kaputtgehen darf.",p:45,c:33,f:3,kcal:316,time:"10 min",srv:2,eur:2.40,tags:["fisch","schnell","bombe","snack"],
+ ing:[["2 Dosen","Thunfisch im eigenen Saft (à 150 g)"],["250 g","Skyr natur"],["1 EL","Senf"],["1","Zitrone"],["2","Frühlingszwiebeln"],["2 EL","Kapern"],["1","Salatgurke"],["3","Karotten"],["3","Staudensellerie"],["","Salz, schwarzer Pfeffer, Paprikapulver"]],
+ steps:["Thunfisch sehr gut abtropfen lassen und mit der Gabel fein zerdrücken.","Mit Skyr, Senf, Zitronensaft und gehackten Kapern verrühren.","Frühlingszwiebeln fein schneiden, unterheben, kräftig salzen und pfeffern.","Zwanzig Minuten kalt stellen — der Dip zieht nach und wird fester.","Gemüse in Sticks schneiden, Dip mit Paprikapulver bestäuben."],
+ tip:"Der Dip braucht deutlich mehr Säure und Salz, als beim Abschmecken richtig wirkt. Kalt schmeckt alles flacher — was warm perfekt ist, ist aus dem Kühlschrank fade."},
+{w:8,d:7,i:59,t:"Tofu-Edamame-Bowl mit Kimchi",note:"Die vegetarische Proteinbombe. Ohne Reis, dafür mit doppelt Hülsenfrucht.",p:40,c:31,f:25,kcal:460,time:"20 min",srv:2,eur:3.20,tags:["veg","schnell","bombe"],
+ ing:[["400 g","fester Tofu"],["250 g","Edamame, gepult"],["150 g","Kimchi"],["2 EL","Sojasauce"],["1 EL","Reisessig"],["1 TL","Sesamöl"],["1 TL","Gochujang"],["2","Frühlingszwiebeln"],["1 EL","Sesam"],["1 TL","Rapsöl"]],
+ steps:["Tofu in Würfel schneiden, zwischen Küchentüchern 10 Minuten pressen — je trockener, desto knuspriger.","In wenig Öl bei hoher Hitze rundum braun braten, dabei kaum bewegen.","Edamame 3 Minuten in Salzwasser kochen, abgießen.","Sojasauce, Reisessig, Sesamöl und Gochujang verrühren, über den heißen Tofu geben und einkochen lassen.","Mit Edamame und Kimchi in Schalen anrichten, Frühlingszwiebeln und Sesam darüber."],
+ tip:"Tofu wird nur knusprig, wenn er trocken ist und dann in Ruhe gelassen wird. Wer in der Pfanne rührt, bekommt weiche graue Würfel — zwei Minuten unberührt liegen lassen pro Seite."},
+{w:8,d:8,i:60,t:"Protein-Skyr-Mousse mit Beeren",note:"Nachtisch mit fünfzig Gramm Protein. Aufgeschlagen wird daraus fast Eiscreme.",p:58,c:33,f:4,kcal:391,time:"5 min",srv:1,eur:2.20,tags:["veg","schnell","bombe","snack"],
+ ing:[["300 g","Skyr natur"],["30 g","Whey-Protein, Vanille"],["50 ml","Milch"],["150 g","Beeren"],["1 TL","Zitronensaft"],["1 Prise","Salz"]],
+ steps:["Skyr, Whey, Milch, Zitronensaft und Salz in eine hohe Schüssel geben.","Mit dem Handrührgerät zwei Minuten auf höchster Stufe aufschlagen — die Masse wird deutlich heller und doppelt so luftig.","Zehn Minuten kalt stellen, damit sie fest wird.","Beeren kurz mit einer Gabel andrücken, damit Saft austritt.","Mousse in ein Glas füllen, Beeren darüber."],
+ tip:"Aufschlagen ist der ganze Trick. Derselbe Skyr mit demselben Pulver wirkt untergerührt wie eine Strafe und aufgeschlagen wie ein Dessert — es ist nur Luft, aber sie ändert alles."}
+];
+
+const WEEKS = [
+ {n:1,acc:"#D68A4E",tint:"#242E26",t:"Ankommen",p:"Fünf Gerichte, die den Rahmen setzen: eine Ofensache, ein Fisch, eine Bowl, etwas Leichtes und ein vegetarischer Tag. Kein Rezept länger als 40 Minuten.",
+  rest:"Der halbe Blumenkohl aus Tag 1 wandert roh in die Pfanne von Tag 5. Übriger Skyr wird zum Frühstück, Kimchi hält Monate.",
+  shop:{"Fleisch & Fisch":["600 g Hähnchenoberkeulen ohne Haut","2 × 150 g Lachsfilet mit Haut","400 g Rinderhack (5 %)","400 g Garnelen, geschält"],"Gemüse & Obst":["1 Blumenkohl (ca. 700 g)","2 Salatgurken","2 Zucchini","600 g Drillinge","1 Zwiebel","3 Frühlingszwiebeln","200 g Blattspinat","1 Knolle Knoblauch","20 g Ingwer","3 Zitronen","60 g Granatapfelkerne","1 Bund Petersilie","1 Bund Koriander"],"Kühlregal":["600 g Skyr natur","30 g Pecorino","6 Eier","150 g Kimchi"],"Vorrat":["250 g rote Linsen","150 g Reis","1 Dose gehackte Tomaten","Harissa","helles Miso","Sojasauce","Gochujang","Honig oder Reissirup","Reisessig","Sesamöl","Sesam","Currypulver","Kurkuma","Kreuzkümmel","Oliven- und Rapsöl"]}},
+ {n:2,acc:"#6FB3DC",tint:"#1E2830",t:"Mittelmeer",p:"Tomaten, Zitrone, Oliven, Bohnen. Die Woche mit dem höchsten Sättigungsfaktor und dem geringsten Aufwand — inklusive eines Gerichts ganz ohne Herd.",
+  rest:"Reste-Bulgur von Tag 2 wird kalt zum Salat an Tag 3. Angebrochene Dosen Tomaten immer umfüllen, sie halten drei Tage.",
+  shop:{"Fleisch & Fisch":["2 × 180 g Kabeljaufilet","600 g Putenbrust","600 g Hähnchenbrust","2 Dosen Thunfisch im eigenen Saft"],"Gemüse & Obst":["1 Salatgurke","2 Zucchini","4 rote Paprika","2 rote Zwiebeln","1 Zwiebel","200 g Kirschtomaten","3 Zitronen","1 Knolle Knoblauch","1 Bund Basilikum","1 Bund Dill","1 Bund Petersilie","1 Bund Koriander"],"Kühlregal":["300 g Skyr","80 g Feta","7 Eier"],"Vorrat":["1 Dose Cannellinibohnen","1 Dose weiße Bohnen","1 Dose Kichererbsen","2 Dosen Cherrytomaten","1 Dose gehackte Tomaten","60 g schwarze Oliven","2 EL Kapern","150 g Bulgur","Tomatenmark","Oregano","Kreuzkümmel","geräuchertes Paprikapulver","Chiliflocken","Rotweinessig","Olivenöl"]}},
+ {n:3,acc:"#E8705A",tint:"#2A2422",t:"Asien",p:"Wok, Säure, Chili. Hier arbeitet Umami statt Fett, und die Kohlenhydrate liegen bewusst höher — leg diese Woche auf deine harten Trainingstage.",
+  rest:"Ingwer, Chili und Frühlingszwiebel laufen durch alle fünf Gerichte. Reste vom Reis werden am nächsten Tag gebratener Reis mit einem Ei.",
+  shop:{"Fleisch & Fisch":["500 g Hähnchenhack","500 g Hähnchenbrust","450 g Rinderfilet oder Roastbeef","200 g Rinderhack","350 g Lachsfilet"],"Gemüse & Obst":["2 Karotten","300 g Kartoffeln","200 g Brokkoli","2 Zwiebeln","1 rote Zwiebel","3 Frühlingszwiebeln","6 Chilis","2 Knollen Knoblauch","40 g Ingwer","3 Limetten","1 Bund Minze","1 Bund Koriander","2 Handvoll Thai-Basilikum"],"Kühlregal":["400 g Seidentofu","150 g Edamame, gepult","2 Eier"],"Vorrat":["300 g Jasmin- oder Sushireis","150 g Reis","Austernsauce","Fischsauce","Sojasauce","Mirin","Doubanjiang","Sichuan-Pfeffer","Currypulver","Garam Masala","Tomatenmark","Speisestärke","Hühnerbrühe","Nori","eingelegter Ingwer","40 g Erdnüsse","Sesam","Rapsöl"]}},
+ {n:4,acc:"#8FB067",tint:"#212B25",t:"Umgebaute Klassiker",p:"Chili, Schnitzel, Frikadellen, Steak. Alles, was normalerweise gestrichen wird, nur anders konstruiert — und mit dem höchsten Proteinwert im ganzen Buch.",
+  rest:"Vom Chili an Tag 1 bleibt fast immer eine Portion übrig — die wird am nächsten Morgen mit einem Ei zum Frühstück. Kartoffeln laufen durch Tag 2 und Tag 5.",
+  shop:{"Fleisch & Fisch":["800 g Rinderhack (5 %)","300 g Putenhack","600 g Hähnchenbrust","450 g Rumpsteak"],"Gemüse & Obst":["1 Blumenkohl (700 g)","1,1 kg festkochende Kartoffeln","2 Zwiebeln","1 Schalotte","100 g Rucola","200 g Kirschtomaten","4 Radieschen","2 Knollen Knoblauch","20 g Ingwer","2 Limetten","2 Bund Koriander","1 Bund Petersilie","1 Bund Basilikum","1 Bund Schnittlauch"],"Kühlregal":["300 g Skyr","120 g Ricotta","30 g Parmesan","3 Eier"],"Vorrat":["1 Dose Kidneybohnen","1 Dose Kichererbsen","2 Dosen Cherrytomaten","1 Dose gehackte Tomaten","80 g Cornflakes, ungesüßt","40 g Semmelbrösel","40 g Mandelblättchen","Kakaopulver, ungesüßt","Tomatenmark","Rinderbrühe","Senf","Weißweinessig","Rotweinessig","Kreuzkümmel","geräuchertes Paprikapulver","Currypulver","Kurkuma","Oregano","Chiliflocken"]}},
+ {n:5,acc:"#57BFB2",tint:"#1E2B2A",t:"Meal Prep",prep:1,p:"Fünf Gerichte, jedes für 4 Portionen — zusammen 20 fertige Mahlzeiten. An einem Nachmittag gekocht, in Boxen abgefüllt, die ganze Woche abgedeckt.",
+  rest:"Der Reis wird einmal für zwei Rezepte gekocht (600 g reichen für Bowls und Burrito-Boxen). Übriger Feta und Dill gehen in die Frittata.",
+  shop:{"Fleisch & Fisch":["1,6 kg Hähnchenbrust","700 g Putengeschnetzeltes","700 g Rinderhack (5 %)","300 g Lachsfilet"],"Gemüse & Obst":["500 g Brokkoli","250 g Blattspinat","2 Salatgurken","500 g Kirschtomaten","5 Zwiebeln (3 rote)","4 Frühlingszwiebeln","2 Knollen Knoblauch","30 g Ingwer","6 Zitronen","3 Limetten","2 Bund Koriander","2 Bund Dill"],"Kühlregal":["240 g Feta","150 g Skyr","10 Eier"],"Vorrat":["600 g Reis","300 g Bulgur","2 Dosen Kichererbsen","1 Dose schwarze Bohnen","1 Dose gehackte Tomaten","200 g Mais","80 g Kalamata-Oliven","60 g getrocknete Aprikosen","40 g Mandelblättchen","Sojasauce","Reisessig","Sesamöl","Sesam","Honig","Ras el-Hanout","Kreuzkümmel","Zimt","geräuchertes Paprikapulver","Oregano","Tomatenmark","Hühnerbrühe","Oliven- und Rapsöl"],"Ausrüstung":["8–10 luftdichte Boxen (ca. 700 ml)","2 kleine Gefäße für Salsa und Toppings","1 großes Blech zum Auskühlen von Reis"]},
+  plan:[["Minute 0","Ofen auf 180 °C. Lachs für die Frittata hineingeben. Reis für Bowls und Burrito-Boxen aufsetzen (600 g), Bulgur mit heißem Wasser übergießen."],["Minute 15","Pute anbraten und den marokkanischen Topf ansetzen — er köchelt ab jetzt allein 25 Minuten. Lachs herausnehmen, Ofen auf 170 °C stellen."],["Minute 25","Reis auf einem Blech ausbreiten zum Auskühlen. Brokkoli blanchieren und in Eiswasser abschrecken. Frittata zusammenrühren und in den Ofen."],["Minute 40","Rinderhack für die Burrito-Bowls braten, danach in derselben Pfanne das Sesam-Hähnchen. Eintopf abschmecken und vom Herd."],["Minute 55","Griechisches Hähnchen in der Grillpfanne braten. Parallel Gemüse schneiden: Gurken entkernen, Tomaten halbieren, Zwiebeln würfeln."],["Minute 75","Alles offen auskühlen lassen — mindestens 20 Minuten, sonst schwitzt es in den Boxen. Danach schichten, beschriften, Toppings separat."],["Fertig","20 Portionen, rund 90 Minuten Arbeit. Fisch und Frittata zuerst essen, den Eintopf und die Burrito-Bowls notfalls einfrieren."]]},
+ {n:8,acc:"#AE95E0",tint:"#242432",t:"Protein-Bomben",lib:1,p:"Acht Gerichte mit dem höchsten Proteinanteil pro Kalorie im ganzen Buch — gebaut für Tage mit hartem Defizit. Über die Hälfte der Energie kommt hier aus Protein, das ist der Grund, warum sie trotz wenig Kalorien satt machen.",
+  rest:"Skyr, Hüttenkäse und Gurke laufen durch fast alle acht. Eine Großpackung Skyr und zwei Gurken decken drei Gerichte ab.",
+  shop:{"Fleisch & Fisch":["500 g Hähnchenbrust","500 g Putenbrust","2 × 180 g Kabeljaufilet","450 g Garnelen","2 Dosen Thunfisch im eigenen Saft"],
+        "Gemüse & Obst":["3 Salatgurken","600 g Blumenkohl","300 g grüne Bohnen","3 Paprika","2 Zucchini","3 Karotten","3 Stangen Staudensellerie","300 g Kirschtomaten","150 g Beeren","2 rote Zwiebeln","5 Frühlingszwiebeln","6 Radieschen","100 g Blattspinat","2 Zitronen","2 Knollen Knoblauch","2 Bund Petersilie","1 Bund Dill","1 Bund Schnittlauch"],
+        "Kühlregal":["1,2 kg Skyr natur","150 g Hüttenkäse","400 g fester Tofu","250 g Edamame","150 g Erbsen","150 g Kimchi","1 Karton Eier"],
+        "Vorrat":["Whey-Protein, Vanille","Senf","Weißweinessig","Reisessig","Sojasauce","Gochujang","Sesamöl","Sesam","Kapern","Tomatenmark","geräuchertes Paprikapulver","Kreuzkümmel","Chiliflocken","Olivenöl","Rapsöl"]}},
+ {n:6,acc:"#F0B429",tint:"#282720",t:"Frühstück",lib:1,p:"Sechs Varianten statt eines Plans — such dir aus, wie viel Zeit du morgens hast. Zwei davon kannst du am Vorabend vorbereiten, eine hält vier Tage.",
+  rest:"Haferflocken, Skyr und Whey laufen durch fast alle sechs. Eine Großpackung Haferflocken und ein Kilo Skyr decken die Woche.",
+  shop:{"Kühlregal":["1 kg Skyr natur","500 g Magerquark","300 g Hüttenkäse","1 l Milch","200 g Feta","18 Eier"],"Gemüse & Obst":["500 g Beeren (frisch oder TK)","3 Bananen","1 Avocado","150 g Blattspinat","2 Spitzpaprika","1 rote Paprika","2 Tomaten","3 Frühlingszwiebeln","1 Bund Schnittlauch","1 Bund Petersilie"],"Vorrat":["500 g Haferflocken","Whey-Protein (Vanille + Schoko)","Erdnussmus","Kakaopulver, ungesüßt","Chiasamen","Kakaonibs","50 g Haselnüsse","Backpulver","Honig","Sauerteigbrot","Paprika- oder Tomatenmark","Zimt","Muskat","Chiliflocken"]}},
+ {n:7,acc:"#E38AAA",tint:"#2A2228",t:"Snacks & Shakes",lib:1,p:"Der Block, der zwischen den Mahlzeiten fehlt. Zwei Shakes für nach dem Training, drei Snacks für nachmittags, ein Nachtisch, der ins Ziel passt.",
+  rest:"Gefrorene Bananen und Beeren sind die Basis für Shake und Eis. Kauf TK-Beeren, nicht frische — günstiger und für alles hier besser.",
+  shop:{"Kühlregal":["600 g Skyr","400 g Hüttenkäse","500 ml Milch"],"Gemüse & Obst":["4 Bananen (Scheiben einfrieren)","500 g TK-Beeren","300 g TK-Mango","100 g Blattspinat","200 g Kirschtomaten","1 Salatgurke","2 Limetten","1 Bund Schnittlauch"],"Vorrat":["Whey-Protein (Schoko, Vanille, neutral)","200 g Haferflocken","150 g Datteln","Erdnussmus","Kakaopulver","Kokosraspeln","Chiasamen","2 Dosen Kichererbsen","geräuchertes Paprikapulver","Kreuzkümmel","Knoblauchpulver","Cayennepfeffer","Honig","Olivenöl","Rotweinessig"]}}
+];
+
+const VAR={"1": {"img": 38, "name": "Vegetarisch mit Kichererbsen", "ing": [["2 Dosen", "Kichererbsen (à 400 g)"], ["2 EL", "Harissa"], ["1 TL", "Kreuzkümmel, gemahlen"], ["1", "Blumenkohl (ca. 700 g), in Röschen"], ["1 EL", "Olivenöl"], ["250 g", "Skyr natur"], ["1", "Zitrone (Abrieb + Saft)"], ["1 Zehe", "Knoblauch, gerieben"], ["60 g", "Granatapfelkerne"], ["1 Bund", "glatte Petersilie"], ["", "Salz, schwarzer Pfeffer"]], "eur": 2.1, "veg": true, "kcal": 570, "p": 39, "c": 90, "f": 11}, "3": {"img": 39, "name": "Vegetarisch mit Tofu", "ing": [["400 g", "fester Tofu"], ["3 EL", "Sojasauce"], ["1 EL", "Reissirup oder Honig"], ["1 EL", "Gochujang"], ["3 Zehen", "Knoblauch, gerieben"], ["1 TL", "Sesamöl"], ["100 g", "Reis (Rohgewicht)"], ["150 g", "Kimchi"], ["2", "Eier"], ["3", "Frühlingszwiebeln"], ["1 EL", "Sesam"]], "eur": 2.6, "veg": true, "kcal": 547, "p": 36, "c": 63, "f": 20}, "4": {"img": 40, "name": "Mit Hähnchen statt Garnelen", "ing": [["400 g", "Hähnchenbrust"], ["2", "Zucchini"], ["200 g", "Skyr natur"], ["30 g", "Pecorino, fein gerieben"], ["2 TL", "schwarzer Pfeffer, grob"], ["1 EL", "Olivenöl"], ["1", "Zitrone (Abrieb)"], ["1 Zehe", "Knoblauch"], ["", "Salz"]], "eur": 3.1, "veg": false, "kcal": 409, "p": 63, "c": 13, "f": 11}, "6": {"img": 41, "name": "Vegetarisch mit Kichererbsen", "ing": [["1 Dose", "Kichererbsen (400 g)"], ["1 Dose", "Cannellinibohnen (400 g)"], ["1 Dose", "Cherrytomaten (400 g)"], ["60 g", "schwarze Oliven"], ["2 Zehen", "Knoblauch"], ["1 EL", "Tomatenmark"], ["1 EL", "Olivenöl"], ["1 TL", "getrockneter Oregano"], ["1 Bund", "Basilikum"], ["", "Salz, Chiliflocken"]], "eur": 2.0, "veg": true, "kcal": 397, "p": 20, "c": 65, "f": 8}, "7": {"img": 42, "name": "Vegetarisch mit Halloumi", "ing": [["180 g", "Halloumi"], ["2 EL", "Zitronensaft"], ["1 EL", "Olivenöl"], ["2 TL", "Oregano"], ["3 Zehen", "Knoblauch"], ["120 g", "Bulgur (Rohgewicht)"], ["300 g", "Skyr"], ["1", "Salatgurke"], ["1", "rote Zwiebel"], ["1 Bund", "Dill"], ["", "Salz, Pfeffer"]], "eur": 4.2, "veg": true, "kcal": 670, "p": 45, "c": 70, "f": 26}, "11": {"img": 43, "name": "Vegetarisch mit Tofu", "ing": [["400 g", "fester Tofu"], ["100 g", "Jasminreis (Rohgewicht)"], ["4", "Thai-Chilis"], ["4 Zehen", "Knoblauch"], ["2 EL", "Austernsauce"], ["1 EL", "helle Sojasauce"], ["1 TL", "Zucker"], ["2 Handvoll", "Thai-Basilikum"], ["2", "Eier"], ["1 EL", "Rapsöl"], ["1", "Limette"]], "eur": 2.4, "veg": true, "kcal": 534, "p": 33, "c": 56, "f": 23}, "13": {"img": 44, "name": "Ganz vegetarisch", "ing": [["400 g", "Seidentofu"], ["200 g", "Shiitake, fein gehackt"], ["2 EL", "Doubanjiang (Bohnenpaste)"], ["1 TL", "Sichuan-Pfeffer"], ["3 Zehen", "Knoblauch"], ["20 g", "Ingwer"], ["100 g", "Reis (Rohgewicht)"], ["300 ml", "Brühe"], ["1 EL", "Speisestärke"], ["3", "Frühlingszwiebeln"], ["1 EL", "Rapsöl"]], "eur": 2.8, "veg": true, "kcal": 506, "p": 28, "c": 61, "f": 19}, "14": {"img": 45, "name": "Vegetarisch mit Tofu", "ing": [["350 g", "fester Tofu"], ["3 EL", "Sojasauce"], ["2 EL", "Mirin"], ["1 TL", "Zucker"], ["20 g", "Ingwer"], ["100 g", "Sushireis (Rohgewicht)"], ["120 g", "Edamame, gepult"], ["2 TL", "Sesam"], ["2 Blatt", "Nori"], ["30 g", "eingelegter Ingwer"], ["1 TL", "Rapsöl"]], "eur": 2.7, "veg": true, "kcal": 536, "p": 32, "c": 66, "f": 18}, "16": {"img": 46, "name": "Chili sin Carne", "ing": [["180 g", "rote Linsen"], ["1 Dose", "Kidneybohnen (400 g)"], ["1 Dose", "gehackte Tomaten (400 g)"], ["1", "Zwiebel"], ["3 Zehen", "Knoblauch"], ["1 EL", "Tomatenmark"], ["2 TL", "Kreuzkümmel"], ["2 TL", "geräuchertes Paprikapulver"], ["1 TL", "Kakaopulver, ungesüßt"], ["400 ml", "Gemüsebrühe"], ["100 g", "Skyr"], ["1", "Limette"], ["1 Bund", "Koriander"]], "eur": 1.6, "veg": true, "kcal": 602, "p": 42, "c": 108, "f": 4}, "17": {"img": 47, "name": "Blumenkohl-Schnitzel", "ing": [["1", "Blumenkohl (700 g), in dicken Scheiben"], ["60 g", "Cornflakes, ungesüßt"], ["40 g", "Semmelbrösel"], ["2", "Eiweiß"], ["2 TL", "Paprikapulver"], ["400 g", "festkochende Kartoffeln"], ["200 g", "Skyr"], ["2 EL", "Senf"], ["2 EL", "Weißweinessig"], ["1", "Schalotte"], ["1 Bund", "Schnittlauch"], ["4", "Radieschen"], ["1 TL", "Öl zum Bepinseln"], ["200 g", "Skyr extra für die Panade"]], "eur": 2.3, "veg": true, "kcal": 580, "p": 40, "c": 102, "f": 4}, "18": {"img": 48, "name": "Linsen-Pilz-Bällchen", "ing": [["150 g", "rote Linsen"], ["250 g", "Champignons, fein gehackt"], ["1", "Ei"], ["40 g", "Semmelbrösel"], ["30 g", "Parmesan, gerieben"], ["2 Dosen", "Cherrytomaten (à 400 g)"], ["3 Zehen", "Knoblauch"], ["1 EL", "Tomatenmark"], ["90 g", "Ricotta"], ["1 Bund", "Basilikum"], ["1 EL", "Olivenöl"], ["", "Salz, Pfeffer"]], "eur": 2.3, "veg": true, "kcal": 610, "p": 41, "c": 87, "f": 14}, "20": {"img": 49, "name": "Mit Hähnchen statt Steak", "ing": [["450 g", "Hähnchenbrust"], ["500 g", "Kartoffeln, in Spalten"], ["100 g", "Rucola"], ["200 g", "Kirschtomaten"], ["1 Bund", "Petersilie"], ["1 Bund", "Koriander"], ["2 EL", "Rotweinessig"], ["1,5 EL", "Olivenöl"], ["2 Zehen", "Knoblauch"], ["1 TL", "Chiliflocken"], ["1 TL", "Oregano"], ["", "Salz, Pfeffer"]], "eur": 3.4, "veg": false, "kcal": 527, "p": 59, "c": 54, "f": 8}, "21": {"img": 50, "name": "Vegetarisch mit Tofu", "ing": [["700 g", "fester Tofu"], ["500 g", "Brokkoli"], ["200 g", "Reis (Rohgewicht)"], ["4 EL", "Sojasauce"], ["30 g", "Ingwer, gerieben"], ["4 Zehen", "Knoblauch"], ["2 EL", "Reisessig"], ["1 EL", "Honig"], ["2 TL", "Sesamöl"], ["3 EL", "Sesam"], ["4", "Frühlingszwiebeln"], ["1 EL", "Rapsöl"]], "eur": 2.3, "veg": true, "kcal": 512, "p": 28, "c": 69, "f": 18}, "24": {"img": 51, "name": "Vegetarisch mit doppelten Bohnen", "ing": [["600 g", "fester Tofu, zerbröselt"], ["1 Dose", "schwarze Bohnen (400 g)"], ["200 g", "Reis (Rohgewicht)"], ["200 g", "Mais"], ["2", "rote Zwiebeln"], ["3 Zehen", "Knoblauch"], ["2 TL", "Kreuzkümmel"], ["2 TL", "geräuchertes Paprikapulver"], ["1 EL", "Tomatenmark"], ["3", "Limetten"], ["1 Bund", "Koriander"], ["200 g", "Kirschtomaten"], ["1 EL", "Rapsöl"]], "eur": 1.7, "veg": true, "kcal": 485, "p": 26, "c": 76, "f": 13}, "25": {"img": 52, "name": "Mit Falafel", "ing": [["2 Dosen", "Kichererbsen (à 400 g)"], ["200 g", "Bulgur (Rohgewicht)"], ["2", "Salatgurken"], ["300 g", "Kirschtomaten"], ["1", "rote Zwiebel"], ["180 g", "Feta"], ["80 g", "Kalamata-Oliven"], ["3", "Zitronen"], ["2 EL", "Olivenöl"], ["3 TL", "Oregano"], ["3 Zehen", "Knoblauch"], ["1 Bund", "Dill"], ["250 g", "Skyr als Dip"]], "eur": 2.6, "veg": true, "kcal": 609, "p": 31, "c": 92, "f": 18}};
+const FILTERS=[["alle","Alle"],["fruehstueck","Frühstück"],["snack","Snack"],["shake","Shake"],["prep","Meal Prep"],["veg","Vegetarisch"],["fisch","Fisch"],["gefluegel","Geflügel"],["rind","Rind"],["schnell","Unter 25 Min"],["protein","Ab 40 g Protein"],["bombe","Protein-Bombe"],["guenstig","Bis 2 €"]];
+
+/* ---------- Mengen skalieren ---------- */
+const PLURAL={"Dose":"Dosen","Zehe":"Zehen","Scheibe":"Scheiben","Prise":"Prisen","Zwiebel":"Zwiebeln","Portion":"Portionen"};
+const SINGULAR={"Dosen":"Dose","Zehen":"Zehe","Scheiben":"Scheibe","Prisen":"Prise"};
+function pluralize(unit,v){
+  if(!unit) return unit;
+  const parts=unit.split(" "), head=parts[0];
+  if(v>1&&PLURAL[head]) parts[0]=PLURAL[head];
+  else if(v<=1&&SINGULAR[head]) parts[0]=SINGULAR[head];
+  return parts.join(" ");
+}
+function scaleAmount(str,factor){
+  if(!str) return "";
+  if(factor===1) return str;
+  const mult=str.match(/^(\d+(?:[.,]\d+)?)\s*×\s*(.+)$/);
+  if(mult){
+    const n=parseNum(mult[1])*factor;
+    return n===1 ? mult[2] : fmt(n)+" × "+mult[2];
+  }
+  const frac=str.match(/^(\d+)\/(\d+)\s*(.*)$/);
+  if(frac){
+    const v=parseInt(frac[1])/parseInt(frac[2])*factor;
+    return fmt(v,frac[3])+(frac[3]?" "+pluralize(frac[3],v):"");
+  }
+  const m=str.match(/^(\d+(?:[.,]\d+)?)\s*(.*)$/);
+  if(!m) return str;
+  const v=parseNum(m[1])*factor;
+  return fmt(v,m[2])+(m[2]?" "+pluralize(m[2],v):"");
+}
+function parseNum(s){return parseFloat(s.replace(",","."))}
+function fmt(v,unit){
+  if(unit&&/^(g|ml)\b/.test(unit)){
+    if(v>=1000) v=Math.round(v/50)*50; else if(v>=100) v=Math.round(v/5)*5; else if(v>=20) v=Math.round(v/5)*5; else v=Math.round(v*2)/2;
+    return String(v).replace(".",",");
+  }
+  v=Math.round(v*4)/4;
+  return String(v).replace(".",",");
+}
+
+/* ---------- Aufbau ---------- */
+const nav=document.getElementById('weeknav'),
+      main=document.getElementById('weeks'),
+      fbar=document.getElementById('filterbar');
+let activeFilter="alle";
+
+const allP=R.reduce((a,b)=>a+b.p,0)/R.length,
+      allK=R.reduce((a,b)=>a+b.kcal,0)/R.length,
+      allC=R.reduce((a,b)=>a+b.eur,0)/R.length;
+document.getElementById('lgP').textContent=Math.round(allP)+" g";
+document.getElementById('lgK').textContent=Math.round(allK)+" kcal";
+document.getElementById('lgC').textContent=allC.toFixed(2).replace(".",",")+" €";
+
+FILTERS.forEach(([key,label])=>{
+  const b=document.createElement('button');
+  b.textContent=label; b.setAttribute('aria-pressed',key==="alle");
+  b.onclick=()=>{activeFilter=key;applyFilter();
+    [...fbar.querySelectorAll('button')].forEach(x=>x.setAttribute('aria-pressed',x===b));};
+  fbar.appendChild(b);
+});
+
+function matches(r){
+  if(activeFilter==="alle") return true;
+  if(activeFilter==="protein") return r.p>=40;
+  if(activeFilter==="guenstig") return r.eur<=2.00;
+  return (r.tags||[]).includes(activeFilter);
+}
+function applyFilter(){
+  document.querySelectorAll('.week').forEach(sec=>{
+    let shown=0;
+    sec.querySelectorAll('.cardwrap').forEach(cw=>{
+      const ok=matches(R.find(x=>x.i===+cw.querySelector('.card').dataset.i));
+      cw.classList.toggle('hidden',!ok); if(ok) shown++;
+    });
+    sec.classList.toggle('hidden',shown===0);
+    if(sec._sync){sec.querySelector('.cards').scrollLeft=0;sec._sync();}
+  });
+}
+
+const suppBtn=document.createElement('button');
+suppBtn.textContent="Supplements";
+suppBtn.onclick=()=>document.getElementById('supplements').scrollIntoView({block:'start'});
+nav.appendChild(suppBtn);
+
+const planBtn=document.createElement('button');
+planBtn.textContent="Mein Wochenplan";
+planBtn.onclick=()=>document.getElementById('planner').scrollIntoView({block:'start'});
+nav.appendChild(planBtn);
+
+WEEKS.forEach(w=>{
+  const list=R.filter(r=>r.w===w.n);
+  const avgP=Math.round(list.reduce((a,b)=>a+b.p,0)/list.length);
+  const avgK=Math.round(list.reduce((a,b)=>a+b.kcal,0)/list.length);
+  const avgC=list.reduce((a,b)=>a+b.eur,0)/list.length;
+  const basket=list.reduce((a,b)=>a+b.eur*b.srv,0);
+  const items=Object.values(w.shop).reduce((a,b)=>a+b.length,0);
+
+  const b=document.createElement('button');
+  b.textContent=w.lib||w.prep?w.t:"Woche "+w.n+" · "+w.t;
+  b.onclick=()=>document.getElementById('w'+w.n).scrollIntoView({block:'start'});
+  nav.appendChild(b);
+
+  const sec=document.createElement('section');
+  sec.className='week'+(w.prep?' prep':'')+(w.lib?' lib':'')+(WEEKS.indexOf(w)%2===1?' tinted':''); sec.id='w'+w.n;
+  if(w.acc){sec.style.setProperty('--acc',w.acc);sec.style.setProperty('--tint',w.tint);}
+  const kicker=w.prep?"Extra · Prep-Woche":w.lib?"Baukasten · frei kombinierbar":"Woche "+w.n+" von 4";
+  sec.innerHTML=`<div class="wrap">
+    <div class="week-head">
+      <div class="week-num">${kicker}</div>
+      <h2>${w.t}</h2><p>${w.p}</p>
+      <div class="week-stats">Ø <b>${avgP} g</b> Protein · Ø <b>${avgK} kcal</b> · Ø <b>${avgC.toFixed(2).replace(".",",")} €</b> pro Portion · Einkauf ca. ${Math.round(basket)} €</div>
+    </div>
+    <div class="rail"><div class="cards"></div>
+      <div class="railnav"><button class="rprev" aria-label="Zurück">←</button><button class="rnext" aria-label="Weiter">→</button><span class="railcount"></span></div>
+    </div>
+  </div>`;
+  const grid=sec.querySelector('.cards');
+
+  list.forEach(r=>{
+    const total=r.p*4+r.c*4+r.f*9;
+    const wrapEl=document.createElement('div');
+    wrapEl.className='cardwrap';
+    const card=document.createElement('div');
+    card.className='card'; card.dataset.i=r.i; card.tabIndex=0; card.setAttribute('role','button');
+    const badge=w.prep?"Prep "+r.d:w.lib?"Nr. "+r.d:"Tag "+r.d;
+    card.innerHTML=`
+      <div class="shot"><img src="${IMG[r.i]}" alt="${r.t}" loading="lazy"><span class="day">${badge}</span><span class="cost">${r.eur.toFixed(2).replace(".",",")} € / Portion</span>${VAR[r.i]?'<span class="varbadge">2 Varianten</span>':''}</div>
+      <div class="body">
+        <h3>${r.t}</h3><p class="note">${r.note}</p>
+        <div class="macro">
+          <div class="bar" role="img" aria-label="${r.p} g Protein, ${r.c} g Kohlenhydrate, ${r.f} g Fett">
+            <span class="p" style="width:${r.p*4/total*100}%"></span>
+            <span class="k" style="width:${r.c*4/total*100}%"></span>
+            <span class="f" style="width:${r.f*9/total*100}%"></span>
+          </div>
+          <div class="macro-nums"><span><b>${r.p} g</b> Protein</span><span>${r.kcal} kcal</span><span>${r.time}</span></div>
+        </div>
+      </div>`;
+    card.onclick=()=>openRecipe(r,w);
+    card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openRecipe(r,w);}};
+    const add=document.createElement('button');
+    add.className='addbtn'; add.dataset.i=r.i; add.textContent='+';
+    add.setAttribute('aria-label','Zum Wochenplan hinzufügen');
+    add.onclick=ev=>{ev.stopPropagation();addToPlan(r);};
+    wrapEl.appendChild(card); wrapEl.appendChild(add);
+    grid.appendChild(wrapEl);
+  });
+
+  const inner=sec.querySelector('.wrap');
+  if(w.plan){
+    const pp=document.createElement('div');
+    pp.className='prepplan';
+    pp.innerHTML=`<h3>Der Prep-Nachmittag</h3><p>Eine Reihenfolge, die drei Hitzequellen parallel nutzt: Ofen, zwei Platten, ein Topf. Wer der Reihe nach kocht, braucht das Doppelte.</p>
+      <ul class="timeline">${w.plan.map(s=>`<li><b>${s[0]}</b>${s[1]}</li>`).join('')}</ul>`;
+    inner.appendChild(pp);
+  }
+  if(w.rest){
+    const rd=document.createElement('div');
+    rd.className='rest'; rd.innerHTML=`<b>Reste weiterverwenden</b>${w.rest}`;
+    inner.appendChild(rd);
+  }
+  const det=document.createElement('details');
+  det.className='shop';
+  det.innerHTML=`<summary>Einkaufsliste ${w.lib||w.prep?w.t:"Woche "+w.n} <span class="cnt">${items} Positionen · ca. ${Math.round(basket)} €</span></summary>
+    <div class="shop-body">${Object.entries(w.shop).map(([cat,its])=>`
+      <div class="shop-cat"><h4>${cat}</h4><ul>${its.map(x=>`<li><span class="box"></span><span>${x}</span></li>`).join('')}</ul></div>`).join('')}</div>`;
+  det.querySelectorAll('.shop-cat li').forEach(li=>{
+    li.tabIndex=0;
+    const t=()=>li.classList.toggle('done');
+    li.onclick=t;
+    li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t();}};
+  });
+  inner.appendChild(det);
+  main.appendChild(sec);
+
+  const rail=sec.querySelector('.cards');
+  const prev=sec.querySelector('.rprev'), next=sec.querySelector('.rnext'), cnt=sec.querySelector('.railcount');
+  const step=()=>{const c=rail.querySelector('.cardwrap:not(.hidden)');return c?c.offsetWidth+18:320;};
+  const sync=()=>{
+    const vis=[...rail.querySelectorAll('.cardwrap:not(.hidden)')];
+    const per=Math.max(1,Math.round(rail.clientWidth/step()));
+    const at=Math.round(rail.scrollLeft/step())+1;
+    cnt.textContent=vis.length?Math.min(at,Math.max(1,vis.length-per+1))+" / "+Math.max(1,vis.length-per+1):"";
+    prev.disabled=rail.scrollLeft<8;
+    next.disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-8;
+  };
+  prev.onclick=()=>rail.scrollBy({left:-step(),behavior:'smooth'});
+  next.onclick=()=>rail.scrollBy({left:step(),behavior:'smooth'});
+  rail.addEventListener('scroll',()=>{clearTimeout(rail._t);rail._t=setTimeout(sync,80)});
+  window.addEventListener('resize',sync);
+  sec._sync=sync; setTimeout(sync,60);
+});
+
+/* ---------- Rezept-Dialog ---------- */
+const dlg=document.getElementById('detail'), dinner=document.getElementById('detailInner');
+document.getElementById('closeBtn').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+let current=null, servings=2, curVar=0;
+
+function openRecipe(r,w){
+  current=r; servings=r.srv; curVar=0;
+  dinner.innerHTML=`
+    <div class="d-shot"><img id="dImg" src="${IMG[r.i]}" alt="${r.t}"></div>
+    <div class="d-body">
+      <p class="d-kicker">${w.prep?"Prep-Woche · Rezept "+r.d:w.lib?w.t+" · Nr. "+r.d:"Woche "+r.w+" · Tag "+r.d}</p>
+      <h3>${r.t}</h3>
+      ${VAR[r.i]?`<div class="vartabs" id="vt">
+        <button data-v="0" aria-pressed="true">Original</button>
+        <button data-v="1" aria-pressed="false">${VAR[r.i].name}</button>
+      </div>`:''}
+      <dl class="d-meta">
+        <div><dt>Protein</dt><dd id="mP">${r.p} g</dd></div>
+        <div><dt>Energie</dt><dd id="mK">${r.kcal} kcal</dd></div>
+        <div><dt>KH / Fett</dt><dd id="mCF">${r.c} / ${r.f} g</dd></div>
+        <div><dt>Kosten</dt><dd id="mE">${r.eur.toFixed(2).replace(".",",")} €</dd></div>
+        <div><dt>Zeit</dt><dd>${r.time}</dd></div>
+      </dl>
+      <div class="portions">
+        <span class="lab">Portionen</span>
+        <div class="stepper">
+          <button id="minus" aria-label="Weniger Portionen">−</button>
+          <span id="srvLabel"></span>
+          <button id="plus" aria-label="Mehr Portionen">+</button>
+        </div>
+        <button class="cookbtn" id="cookStart" style="margin-left:auto">Kochmodus</button>
+        <button class="cookbtn" id="toPlan" style="background:#3F6B4A;color:#E4DCC8">In den Plan</button>
+      </div>
+      <div class="cols">
+        <div>
+          <h4>Zutaten</h4>
+          <ul class="ing" id="ingList"></ul>
+          <p class="lowp" id="lowP" style="display:none"></p>
+          ${r.keeps?`<p class="keeps">${r.keeps}</p>`:''}
+        </div>
+        <div>
+          <h4>Zubereitung</h4>
+          <ol class="steps">${r.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+          <div class="tip"><strong>Kniff</strong>${r.tip}</div>
+        </div>
+      </div>
+    </div>`;
+  document.getElementById('minus').onclick=()=>{if(servings>1){servings--;renderIng();}};
+  document.getElementById('plus').onclick=()=>{if(servings<12){servings++;renderIng();}};
+  document.getElementById('cookStart').onclick=()=>startCook();
+  document.getElementById('toPlan').onclick=()=>{addToPlan(current,curVar);dlg.close();};
+  const vt=document.getElementById('vt');
+  if(vt) vt.querySelectorAll('button').forEach(b=>{
+    b.onclick=()=>{
+      curVar=+b.dataset.v;
+      vt.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+      applyVariant();
+    };
+  });
+  applyVariant();
+  dlg.showModal(); dlg.scrollTop=0;
+}
+function activeData(r,v){
+  const V=VAR[r.i];
+  if(!v||!V) return {ing:r.ing,p:r.p,c:r.c,f:r.f,kcal:r.kcal,eur:r.eur,img:r.i};
+  return {ing:V.ing,p:V.p,c:V.c,f:V.f,kcal:V.kcal,eur:V.eur,img:V.img};
+}
+function applyVariant(){
+  const d=activeData(current,curVar);
+  document.getElementById('dImg').src=IMG[d.img];
+  document.getElementById('mP').textContent=d.p+" g";
+  document.getElementById('mK').textContent=d.kcal+" kcal";
+  document.getElementById('mCF').textContent=d.c+" / "+d.f+" g";
+  document.getElementById('mE').textContent=d.eur.toFixed(2).replace(".",",")+" €";
+  const lp=document.getElementById('lowP');
+  if(curVar&&d.p<32){lp.textContent="Diese Variante liegt im Protein spürbar niedriger als das Original. Ein Shake oder ein Becher Skyr dazu gleicht das aus.";lp.style.display="";}
+  else lp.style.display="none";
+  renderIng();
+}
+function renderIng(){
+  const f=servings/current.srv, D=activeData(current,curVar);
+  document.getElementById('srvLabel').textContent=servings+(servings===1?" Portion":" Portionen");
+  document.getElementById('minus').disabled=servings<=1;
+  document.getElementById('plus').disabled=servings>=12;
+  document.getElementById('ingList').innerHTML=D.ing.map(i=>
+    `<li><b>${scaleAmount(i[0],f)||"—"}</b><span>${i[1]}</span></li>`).join('');
+}
+
+/* ---------- Kochmodus ---------- */
+const cook=document.getElementById('cook');
+let stepIdx=0, wakeLock=null;
+function startCook(){
+  stepIdx=0; dlg.close();
+  document.getElementById('cookTitle').textContent=current.t;
+  cook.classList.add('on'); cook.setAttribute('aria-hidden','false');
+  renderStep();
+}
+function renderStep(){
+  const s=current.steps, f=servings/current.srv, D=activeData(current,curVar);
+  document.getElementById('cookCount').textContent="Schritt "+(stepIdx+1)+" von "+s.length;
+  document.getElementById('cookText').textContent=s[stepIdx];
+  document.getElementById('cookBar').style.width=((stepIdx+1)/s.length*100)+"%";
+  document.getElementById('cookPrev').disabled=stepIdx===0;
+  document.getElementById('cookNext').textContent=stepIdx===s.length-1?"Fertig":"Weiter";
+  document.getElementById('cookIng').innerHTML="<b>Zutaten für "+servings+(servings===1?" Portion":" Portionen")+"</b>"+
+    D.ing.map(i=>(scaleAmount(i[0],f)?scaleAmount(i[0],f)+" ":"")+i[1]).join(" · ");
+}
+document.getElementById('cookPrev').onclick=()=>{if(stepIdx>0){stepIdx--;renderStep();}};
+document.getElementById('cookNext').onclick=()=>{
+  if(stepIdx<current.steps.length-1){stepIdx++;renderStep();} else endCook();
+};
+document.getElementById('cookClose').onclick=endCook;
+function endCook(){
+  cook.classList.remove('on'); cook.setAttribute('aria-hidden','true');
+  releaseWake();
+}
+async function requestWake(){
+  try{
+    if('wakeLock' in navigator){
+      wakeLock=await navigator.wakeLock.request('screen');
+      wakeLock.addEventListener('release',()=>{wakeLock=null;syncWakeBtn();});
+    }
+  }catch(e){wakeLock=null;}
+  syncWakeBtn();
+}
+function releaseWake(){ if(wakeLock){wakeLock.release().catch(()=>{});wakeLock=null;} syncWakeBtn(); }
+function syncWakeBtn(){
+  const b=document.getElementById('awakeBtn');
+  const on=!!wakeLock;
+  b.setAttribute('aria-pressed',on);
+  b.textContent=on?"Display bleibt an":"Display an";
+}
+document.getElementById('awakeBtn').onclick=()=>{ wakeLock?releaseWake():requestWake(); };
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='visible'&&cook.classList.contains('on')&&!wakeLock){}
+});
+document.addEventListener('keydown',e=>{
+  if(!cook.classList.contains('on'))return;
+  if(e.key==='ArrowRight')document.getElementById('cookNext').click();
+  if(e.key==='ArrowLeft')document.getElementById('cookPrev').click();
+  if(e.key==='Escape')endCook();
+});
+
+
+
+/* ================= Tagesziel ================= */
+const DEF={w:80,h:178,a:30,s:"m",act:"1.55",g:"-500"};
+const T_KEY="kochprobe-ziel-v1";
+let TARGET={kcal:2400,pLow:130,pHigh:160};
+const $=id=>document.getElementById(id);
+function readT(){return {w:+$('cW').value||DEF.w,h:+$('cH').value||DEF.h,a:+$('cA').value||DEF.a,s:$('cS').value,act:$('cAct').value,g:$('cG').value};}
+function setT(v){$('cW').value=v.w;$('cH').value=v.h;$('cA').value=v.a;$('cS').value=v.s;$('cAct').value=v.act;$('cG').value=v.g;}
+function saveT(v){try{window.localStorage.setItem(T_KEY,JSON.stringify(v));}catch(e){}}
+function loadT(){try{const r=window.localStorage.getItem(T_KEY);return r?JSON.parse(r):null;}catch(e){return null;}}
+
+function computeTargets(){
+  const v=readT(); saveT(v);
+  const bmr = 10*v.w + 6.25*v.h - 5*v.a + (v.s==="m"?5:-161);
+  const tdee = bmr*parseFloat(v.act);
+  let kcal = tdee + parseFloat(v.g);
+  const floor = v.s==="m"?1500:1200;
+  let warn="";
+  if(kcal<floor){ kcal=floor; warn="Das Defizit wäre zu groß geworden. Unter etwa "+floor+" kcal verliert der Körper vor allem Muskeln statt Fett — deshalb liegt das Ziel jetzt auf dieser Untergrenze."; }
+  kcal=Math.round(kcal/50)*50;
+
+  const bmi=v.w/Math.pow(v.h/100,2);
+  const target=24*Math.pow(v.h/100,2);
+  const basis = bmi>27 ? target : v.w;
+  const pLow=Math.round(basis*1.6/5)*5, pHigh=Math.round(basis*2.2/5)*5;
+  TARGET={kcal,pLow,pHigh};
+
+  $('tP').textContent=pLow+"–"+pHigh+" g";
+  $('tK').textContent=kcal.toLocaleString('de-DE')+" kcal";
+  $('tM').textContent=Math.round(pLow/4)+"–"+Math.round(pHigh/3)+" g";
+  const def=tdee-kcal;
+  $('tR').textContent = def>50 ? (Math.round(def*7/7700*10)/10).toString().replace(".",",")+" kg / Woche"
+        : def<-50 ? "Aufbau, langsam" : "Gewicht halten";
+  $('calcExplain').innerHTML = bmi>27
+    ? `Bei einem BMI von ${bmi.toFixed(1)} wird das Protein auf ein Zielgewicht von rund ${Math.round(target)} kg gerechnet, nicht auf das aktuelle — sonst kommen unrealistische Mengen heraus. Grundumsatz rund ${Math.round(bmr)} kcal, Gesamtumsatz rund ${Math.round(tdee)} kcal.`
+    : `Grundumsatz rund ${Math.round(bmr)} kcal, mit deiner Aktivität rund ${Math.round(tdee)} kcal Gesamtumsatz. Das Protein liegt bei 1,6–2,2 g je Kilogramm.`;
+  if(bmi<18.5 && parseFloat(v.g)<0){
+    warn="Bei einem BMI von "+bmi.toFixed(1)+" liegt das Gewicht bereits unter dem üblichen Bereich. Ein Defizit ist hier nicht angezeigt — sprich das mit einer Ärztin oder einem Arzt ab, bevor du weiter reduzierst.";
+  } else if(bmi<20 && parseFloat(v.g)<0 && !warn){
+    warn="Bei einem BMI von "+bmi.toFixed(1)+" ist Abnehmen körperlich meist nicht nötig. Wenn es dir um die Form geht, bringt „Gewicht halten“ mit genug Protein und Krafttraining in der Regel mehr als ein Defizit.";
+  }
+  const wEl=$('tWarn');
+  if(warn){wEl.innerHTML=warn;wEl.style.display="";} else wEl.style.display="none";
+  const split=[["Frühstück",.27],["Snack oder Shake",.15],["Hauptgericht mittags",.29],["Hauptgericht abends",.29]];
+  $('tStack').innerHTML=split.map(([l,q])=>
+    `<li><span>${l}</span><span>ca. ${Math.round((pLow+pHigh)/2*q/5)*5} g · ${Math.round(kcal*q/10)*10} kcal</span></li>`).join('');
+  if(typeof renderDays==="function") renderDays();
+}
+setT(loadT()||DEF);
+["cW","cH","cA","cS","cAct","cG"].forEach(id=>{
+  $(id).addEventListener('input',computeTargets);
+  $(id).addEventListener('change',computeTargets);
+});
+$('resetT').onclick=()=>{setT(DEF);computeTargets();};
+
+/* ================= Wochenplan ================= */
+const DAYS=["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag"];
+const SLOTS=[["fruehstueck","Frühstück"],["mittag","Mittag"],["abend","Abend"],["snack","Snack"]];
+const PLAN={}; DAYS.forEach((d,di)=>SLOTS.forEach(([s])=>PLAN[di+"|"+s]=null));
+let activeSlot=null;
+const STORE_KEY="kochprobe-plan-v1";
+function savePlan(){
+  try{ window.localStorage.setItem(STORE_KEY, JSON.stringify(PLAN)); }catch(e){}
+}
+function loadPlan(){
+  try{
+    const raw=window.localStorage.getItem(STORE_KEY);
+    if(!raw) return;
+    const saved=JSON.parse(raw);
+    Object.keys(PLAN).forEach(k=>{
+      const v=saved[k];
+      if(v&&typeof v.i==='number'&&R.some(r=>r.i===v.i)) PLAN[k]={i:v.i,q:Math.min(12,Math.max(1,+v.q||1)),v:(v.v&&VAR[v.i])?1:0};
+    });
+  }catch(e){}
+}
+loadPlan();
+
+const daysEl=document.getElementById('days'),
+      pickbar=document.getElementById('pickbar'),
+      pickText=document.getElementById('pickText'),
+      plList=document.getElementById('plList');
+
+function renderDays(){
+  daysEl.innerHTML=DAYS.map((d,di)=>{
+    const es=SLOTS.map(([s])=>PLAN[di+"|"+s]).filter(Boolean);
+    const p=es.reduce((a,e)=>a+entryData(e).p*e.q,0);
+    const k=es.reduce((a,e)=>a+entryData(e).kcal*e.q,0);
+    const hit=p>=TARGET.pLow&&p<=TARGET.pHigh*1.12;
+    return `<div class="day-col">
+      <h3>${d}</h3>
+      <div class="day-tot${hit?' hit':''}">${es.length?`<b>${Math.round(p)} g</b> Protein · ${Math.round(k)} kcal${k>TARGET.kcal*1.1?' ⚠ zu viel':k<TARGET.kcal*0.85?' ↑ Luft nach oben':''}`:'noch leer'}</div>
+      ${SLOTS.map(([s,lab])=>{
+        const e=PLAN[di+"|"+s], key=di+"|"+s;
+        const act=activeSlot===key?' active':'';
+        if(!e) return `<button class="slot${act}" data-k="${key}"><span class="sl">${lab}</span>+</button>`;
+        const r=recipeById(e.i), D=entryData(e);
+        return `<button class="slot filled${act}" data-k="${key}"><span class="rm" data-rm="${key}">×</span><span class="sl">${lab}</span>${r.t}${e.v?' <em style="font-style:normal;color:var(--herb)">· '+VAR[e.i].name+'</em>':''}<span class="pq" data-q="${key}">${e.q===1?'1 Portion':e.q+' Portionen'} ⌃ · ${Math.round(D.p*e.q)} g P · ${(Math.round(D.eur*e.q*100)/100).toFixed(2).replace(".",",")} €</span></button>`;
+      }).join('')}
+    </div>`;
+  }).join('');
+  daysEl.querySelectorAll('.slot').forEach(b=>{
+    b.onclick=ev=>{
+      const rm=ev.target.closest('[data-rm]');
+      if(rm){ PLAN[rm.dataset.rm]=null; savePlan(); renderDays(); syncAdds(); refreshListIfOpen(); return; }
+      const q=ev.target.closest('[data-q]');
+      if(q){ const e2=PLAN[q.dataset.q]; if(e2){ e2.q=e2.q>=3?1:e2.q+1; savePlan(); renderDays(); refreshListIfOpen(); } return; }
+      const k=b.dataset.k;
+      activeSlot=activeSlot===k?null:k;
+      renderDays(); syncPickbar();
+    };
+  });
+  document.getElementById('mkList').disabled=!planEntries().length;
+}
+function recipeById(i){return R.find(x=>x.i===i)}
+function entryData(e){const r=recipeById(e.i);return (e.v&&VAR[e.i])?VAR[e.i]:r;}
+function planEntries(){return Object.entries(PLAN).filter(([,v])=>v).map(([k,v])=>({k,...v}))}
+
+function syncPickbar(){
+  if(activeSlot){
+    const [di,s]=activeSlot.split("|");
+    const lab=SLOTS.find(x=>x[0]===s)[1];
+    pickText.textContent=`${DAYS[di]} · ${lab} — jetzt ein Gericht antippen`;
+    pickbar.classList.add('on');
+  } else pickbar.classList.remove('on');
+}
+document.getElementById('pickCancel').onclick=()=>{activeSlot=null;renderDays();syncPickbar();};
+
+function slotTypeFor(r){
+  const t=r.tags||[];
+  if(t.includes('fruehstueck')) return 'fruehstueck';
+  if(t.includes('snack')||t.includes('shake')) return 'snack';
+  return null;
+}
+function addToPlan(r,v){
+  if(activeSlot){ place(activeSlot,r,v); activeSlot=null; syncPickbar(); return; }
+  const pref=slotTypeFor(r);
+  const order=pref?[pref]:['mittag','abend'];
+  for(const s of order) for(let di=0;di<7;di++){
+    const k=di+"|"+s;
+    if(!PLAN[k]){ place(k,r,v); flash(`${r.t} → ${DAYS[di]}, ${SLOTS.find(x=>x[0]===s)[1]}`); return; }
+  }
+  flash('Alle passenden Plätze sind belegt — tipp einen Slot an, um zu ersetzen.');
+}
+function place(k,r,v){
+  PLAN[k]={i:r.i,q:1,v:v||0};
+  savePlan(); renderDays(); syncAdds(); refreshListIfOpen();
+}
+let flashT=null;
+function flash(msg){
+  pickText.textContent=msg; pickbar.classList.add('on');
+  clearTimeout(flashT);
+  flashT=setTimeout(()=>{ if(!activeSlot) pickbar.classList.remove('on'); },2600);
+}
+function syncAdds(){
+  const used=new Set(planEntries().map(e=>e.i));
+  document.querySelectorAll('.addbtn').forEach(b=>{
+    const on=used.has(+b.dataset.i);
+    b.classList.toggle('done',on);
+    b.textContent=on?'✓':'+';
+  });
+}
+document.getElementById('clearPlan').onclick=()=>{
+  Object.keys(PLAN).forEach(k=>PLAN[k]=null);
+  savePlan(); activeSlot=null; plList.classList.remove('on'); plList.innerHTML='';
+  renderDays(); syncAdds(); syncPickbar();
+};
+
+
+/* -------- Wochenvorschlag -------- */
+function poolFor(kind,mode){
+  let p=R.filter(r=>{
+    const t=r.tags||[];
+    if(kind==="fruehstueck") return t.includes("fruehstueck");
+    if(kind==="snack") return t.includes("snack")||t.includes("shake");
+    return !t.includes("fruehstueck")&&!t.includes("snack")&&!t.includes("shake");
+  });
+  if(mode==="schnell"&&kind!=="fruehstueck"){
+    const f=p.filter(r=>(r.tags||[]).includes("schnell"));
+    if(f.length>=4) p=f;
+  }
+  return p;
+}
+function variantFor(r,mode){
+  if(mode==="veg"&&VAR[r.i]&&VAR[r.i].veg) return 1;
+  if(mode==="guenstig"&&VAR[r.i]&&VAR[r.i].eur<r.eur) return 1;
+  return 0;
+}
+function shuffled(a){const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;}
+function score(r,v,mode){
+  const D=(v&&VAR[r.i])?VAR[r.i]:r;
+  let s=D.p*2 - Math.abs(D.kcal-TARGET.kcal*0.29)*0.05;
+  if(mode==="veg"&&((r.tags||[]).includes("veg")||(v&&VAR[r.i]&&VAR[r.i].veg))) s+=40;
+  if(mode==="guenstig") s-=D.eur*14;
+  if(mode==="schnell"&&(r.tags||[]).includes("schnell")) s+=25;
+  return s;
+}
+document.getElementById('autoFill').onclick=()=>{
+  const mode=document.getElementById('suggMode').value;
+  Object.keys(PLAN).forEach(k=>PLAN[k]=null);
+  const D=(r,v)=>(v&&VAR[r.i])?VAR[r.i]:r;
+  const mains=shuffled(poolFor("main",mode));
+  let brk=shuffled(poolFor("fruehstueck",mode));
+  let snk=shuffled(poolFor("snack",mode));
+  if(cut){
+    const byEff=(a,b)=>(D(b,variantFor(b,mode)).p/D(b,variantFor(b,mode)).kcal)-(D(a,variantFor(a,mode)).p/D(a,variantFor(a,mode)).kcal);
+    brk=brk.sort(byEff); snk=snk.sort(byEff);
+  }
+  const cut = mode==="cut";
+  const kTot = cut?1900:TARGET.kcal;
+  const pMid=(TARGET.pLow+TARGET.pHigh)/2;
+  const used=new Set();
+
+  for(let di=0;di<7;di++){
+    const b=brk[di%brk.length], s=snk[di%snk.length];
+    const bv=variantFor(b,mode), sv=variantFor(s,mode);
+    PLAN[di+"|fruehstueck"]={i:b.i,q:1,v:bv};
+    PLAN[di+"|snack"]={i:s.i,q:1,v:sv};
+    let p=D(b,bv).p+D(s,sv).p, k=D(b,bv).kcal+D(s,sv).kcal;
+
+    for(const slot of ["mittag","abend"]){
+      const last = slot==="abend";
+      let best=null, bestCost=Infinity;
+      for(const r of mains){
+        if(used.has(r.i)) continue;
+        const v=variantFor(r,mode), d=D(r,v);
+        const pAfter=p+d.p, kAfter=k+d.kcal;
+        // Rest, der nach diesem Slot noch kommt
+        const remain = last?0:1;
+        const pTargetNow = pMid*(1-remain*0.28);
+        const kTargetNow = kTot*(1-remain*0.29);
+        let cost = Math.abs(kAfter-kTargetNow)*0.06 + Math.abs(pAfter-pTargetNow)*1.0;
+        if(last){
+          if(pAfter<TARGET.pLow) cost += (TARGET.pLow-pAfter)*4;
+          if(pAfter>TARGET.pHigh*1.15) cost += (pAfter-TARGET.pHigh*1.15)*4;
+          if(kAfter>kTot*1.12) cost += (kAfter-kTot*1.12)*0.5;
+        }
+        if(mode==="guenstig") cost += d.eur*6;
+        if(cut){ cost += d.kcal*0.10; if((r.tags||[]).includes("bombe")) cost -= 40; }
+        if(mode==="veg" && !((r.tags||[]).includes("veg")||(v&&VAR[r.i]&&VAR[r.i].veg))) cost += 45;
+        if(mode==="schnell" && !(r.tags||[]).includes("schnell")) cost += 35;
+        if(cost<bestCost){bestCost=cost;best={r,v,d};}
+      }
+      if(!best){ used.clear(); continue; }
+      used.add(best.r.i);
+      PLAN[di+"|"+slot]={i:best.r.i,q:1,v:best.v};
+      p+=best.d.p; k+=best.d.kcal;
+    }
+  }
+  savePlan(); activeSlot=null; renderDays(); syncAdds(); refreshListIfOpen(); syncPickbar();
+  const days=[...Array(7).keys()].map(di=>["fruehstueck","snack","mittag","abend"]
+    .map(s=>PLAN[di+"|"+s]).filter(Boolean).reduce((a,e)=>a+entryData(e).p*e.q,0));
+  const ok=days.filter(p=>p>=TARGET.pLow&&p<=TARGET.pHigh*1.12).length;
+  const kd=[...Array(7).keys()].map(di=>["fruehstueck","snack","mittag","abend"]
+    .map(s=>PLAN[di+"|"+s]).filter(Boolean).reduce((a,e)=>a+entryData(e).kcal*e.q,0));
+  const kAvg=Math.round(kd.reduce((a,b)=>a+b,0)/7);
+  flash(`Woche gefüllt · ${ok}/7 Tage im Proteinziel · Ø ${kAvg} kcal`);
+  document.getElementById('days').scrollIntoView({block:'nearest'});
+};
+
+/* -------- Zutaten zusammenrechnen -------- */
+const CAT_MEAT=/(hähnchen|hühner|pute|rind|hack|steak|roastbeef|filet|geschnetzeltes|lachs|kabeljau|thunfisch|garnelen|fisch)/i;
+const CAT_COLD=/(skyr|quark|hüttenkäse|feta|pecorino|parmesan|ricotta|milch|\bei\b|\beier\b|\beiweiß\b|tofu|edamame|kimchi|butter|joghurt)/i;
+const CAT_VEG=/(blumenkohl|zucchini|gurke|kartoffel|drilling|zwiebel|schalotte|knoblauch|ingwer|zitrone|limette|tomate|paprika|spinat|brokkoli|karotte|rucola|salat|petersilie|koriander|basilikum|dill|minze|schnittlauch|radieschen|banane|beeren|mango|avocado|granatapfel|chili|aprikose|dattel|mais|rucola|kräuter)/i;
+function catOf(name){
+  if(CAT_MEAT.test(name)) return "Fleisch & Fisch";
+  if(CAT_COLD.test(name)) return "Kühlregal";
+  if(CAT_VEG.test(name)) return "Gemüse & Obst";
+  return "Vorrat & Gewürze";
+}
+function parseAmt(s){
+  if(!s) return null;
+  let m=s.match(/^(\d+(?:[.,]\d+)?)\s*×\s*(\d+(?:[.,]\d+)?)\s*(.*)$/);
+  if(m) return {n:pn(m[1])*pn(m[2]),u:(m[3]||"").trim()};
+  m=s.match(/^(\d+)\/(\d+)\s*(.*)$/);
+  if(m) return {n:parseInt(m[1])/parseInt(m[2]),u:(m[3]||"").trim()};
+  m=s.match(/^(\d+(?:[.,]\d+)?)\s*(.*)$/);
+  if(m) return {n:pn(m[1]),u:(m[2]||"").trim()};
+  return null;
+}
+function pn(s){return parseFloat(String(s).replace(",","."))}
+function baseName(n){
+  return n.split(/[,(]/)[0].trim();
+}
+function normKey(n){
+  let b=baseName(n).toLowerCase();
+  b=b.replace(/\b(natur|frisch|gefroren|geschält|gerieben|gehackt|gewürfelt|entsteint|geröstet|ungesüßt|gemahlen|gehobelt|flach geklopft|in würfeln|rohgewicht)\b/g,"").trim();
+  b=b.replace(/\s+/g," ");
+  if(/kartoffel|drilling|festkocher/.test(b)) return "kartoffeln";
+  if(/^(jasmin|sushi)?reis$/.test(b)||/\breis\b/.test(b)&&!/reisessig|reissirup/.test(b)) return "reis";
+  if(/^beeren$|^kirschtomaten$/.test(b)===false&&/^tomaten$|^cherrytomaten$/.test(b)) return "tomaten";
+  const syn={"skyr oder magerquark":"skyr","magerquark":"quark","reis":"reis","jasminreis":"reis","sushireis":"reis","drillinge oder kleine festkocher":"kartoffeln","festkochende kartoffeln":"kartoffeln","kartoffeln":"kartoffeln","rinderfilet oder roastbeef":"rinderfilet","reissirup oder honig":"honig","honig oder süßstoff":"honig","beeren":"beeren","salatgurke":"gurke","salatgurken":"gurke","zitronen":"zitrone","limetten":"limette","zwiebeln":"zwiebel","eier":"ei","zucchini":"zucchini"};
+  return syn[b]||b;
+}
+function unitFamily(u){
+  const x=u.toLowerCase();
+  if(/^(g|kg)\b/.test(x)) return "g";
+  if(/^(ml|l)\b/.test(x)) return "ml";
+  if(/^(el)\b/.test(x)) return "EL";
+  if(/^(tl)\b/.test(x)) return "TL";
+  if(/^(dose|dosen)\b/.test(x)) return "Dose";
+  if(/^(zehe|zehen)\b/.test(x)) return "Zehe";
+  if(/^(bund)\b/.test(x)) return "Bund";
+  if(/^(scheibe|scheiben)\b/.test(x)) return "Scheibe";
+  if(/^(prise|prisen)\b/.test(x)) return "Prise";
+  if(/^(blatt|blätter)\b/.test(x)) return "Blatt";
+  if(/^(handvoll)\b/.test(x)) return "Handvoll";
+  if(!x) return "Stück";
+  return null;
+}
+function unitMult(u){
+  const x=u.toLowerCase();
+  if(/^kg\b/.test(x)) return 1000;
+  if(/^l\b/.test(x)) return 1000;
+  return 1;
+}
+const PLU={"g":"g","ml":"ml","EL":"EL","TL":"TL","Dose":["Dose","Dosen"],"Zehe":["Zehe","Zehen"],"Bund":"Bund","Scheibe":["Scheibe","Scheiben"],"Prise":["Prise","Prisen"],"Blatt":"Blatt","Handvoll":"Handvoll","Stück":""};
+function famLabel(fam,v){
+  const p=PLU[fam];
+  if(Array.isArray(p)) return v>1?p[1]:p[0];
+  return p||"";
+}
+function roundAmt(fam,v){
+  if(fam==="g"||fam==="ml"){
+    if(v>=1000) return Math.round(v/50)*50;
+    if(v>=100) return Math.round(v/10)*10;
+    if(v>=20) return Math.round(v/5)*5;
+    return Math.round(v);
+  }
+  return Math.round(v*4)/4;
+}
+function num(v){return String(v).replace(".",",")}
+
+function buildList(){
+  const agg={}, loose={};
+  planEntries().forEach(e=>{
+    const r=recipeById(e.i), f=e.q/r.srv, D=entryData(e);
+    D.ing.forEach(([amt,name])=>{
+      const clean=baseName(name);
+      const a=parseAmt(amt);
+      if(!a){ loose[clean.toLowerCase()]=clean; return; }
+      const fam=unitFamily(a.u);
+      if(fam===null){ const v=Math.round(a.n*f*4)/4; loose[a.u+"|"+clean]=num(v)+" "+a.u+" "+clean; return; }
+      const key=normKey(name)+"##"+fam;
+      if(!agg[key]) agg[key]={name:clean,fam,v:0};
+      agg[key].v+=a.n*unitMult(a.u)*f;
+    });
+  });
+  const cats={};
+  Object.values(agg).forEach(o=>{
+    const c=catOf(o.name);
+    const unit=famLabel(o.fam,o.v);
+    (cats[c]=cats[c]||[]).push({
+      label:[num(roundAmt(o.fam,o.v)),unit,o.name].filter(Boolean).join(" ")
+    });
+  });
+  const rest=Object.values(loose);
+  if(rest.length) cats["Vorrat & Gewürze"]=(cats["Vorrat & Gewürze"]||[]).concat(rest.map(x=>({label:x})));
+  return cats;
+}
+
+function refreshListIfOpen(){ if(plList.classList.contains('on')) renderList(); }
+document.getElementById('mkList').onclick=()=>{ renderList(); plList.scrollIntoView({block:'nearest'}); };
+
+function renderList(){
+  const es=planEntries();
+  plList.classList.add('on');
+  if(!es.length){ plList.innerHTML='<p class="pl-empty">Der Plan ist noch leer — leg zuerst ein paar Gerichte ab.</p>'; return; }
+  const cats=buildList();
+  const cost=es.reduce((a,e)=>a+entryData(e).eur*e.q,0);
+  const meals=es.reduce((a,e)=>a+e.q,0);
+  const kcal=es.reduce((a,e)=>a+entryData(e).kcal*e.q,0);
+  const prot=es.reduce((a,e)=>a+entryData(e).p*e.q,0);
+  const order=["Fleisch & Fisch","Gemüse & Obst","Kühlregal","Vorrat & Gewürze"];
+  const total=Object.values(cats).reduce((a,b)=>a+b.length,0);
+  plList.innerHTML=`
+    <div class="hd">
+      <h3>Einkaufsliste für deinen Plan</h3>
+      <span class="sum">${meals} Portionen · ${total} Positionen · <b>${cost.toFixed(2).replace(".",",")} €</b> · Ø ${Math.round(prot/7)} g Protein und ${Math.round(kcal/7)} kcal pro Tag</span>
+    </div>
+    <div class="shop-body">
+      ${order.filter(c=>cats[c]).map(c=>`<div class="shop-cat"><h4>${c}</h4><ul>${
+        cats[c].sort((a,b)=>a.label.localeCompare(b.label,'de')).map(x=>`<li><span class="box"></span><span>${x.label}</span></li>`).join('')
+      }</ul></div>`).join('')}
+    </div>`;
+  plList.querySelectorAll('.shop-cat li').forEach(li=>{
+    li.tabIndex=0;
+    const t=()=>li.classList.toggle('done');
+    li.onclick=t;
+    li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t();}};
+  });
+}
+
+computeTargets(); renderDays(); syncAdds();
+
+/* ---------- Nav-Highlight ---------- */
+const secs=[...document.querySelectorAll('.week')], btns=[...nav.querySelectorAll('button')];
+secs.forEach(s=>{
+  new IntersectionObserver(es=>{es.forEach(e=>{
+    if(e.isIntersecting){const i=secs.indexOf(e.target);btns.forEach((b,j)=>b.setAttribute('aria-current',j===i?'true':'false'));}
+  })},{rootMargin:'-20% 0px -70% 0px'}).observe(s);
+});
+</script>
+</body>
+</html>
